@@ -120,19 +120,20 @@ M. Reno Hidayat is a Full Stack Engineer who designs, builds, and ships software
 
 ---
 
-### Project 4: Sentiment Analysis — NLP Machine Learning Research
+### Project 4: Penilaian Sentimen Komentar YouTube (SVM berbasis GridSearchCV) — Thesis & Full-Stack ML
 
-**Year:** 2026
-**Role:** Researcher / Machine Learning Engineer
+**Official Title:** "Penilaian Sentimen Komentar YouTube Terhadap Isu Ijazah Joko Widodo Menggunakan Metode Support Vector Machine berbasis GridSearchCV"
+**Year:** 2025 — 2026
+**Role:** Researcher & Full Stack ML Engineer
 **URL:** https://sentimen-ijazah.vercel.app/
 **Tech Stack:** Python, Scikit-learn, PySastrawi, FastAPI, React, Vite
 
-**Research Context:** Analyzed public sentiment regarding President Jokowi's university degree controversy from YouTube comments.
+**Research Context:** Undergraduate thesis analyzing public sentiment regarding Joko Widodo's university degree controversy from YouTube comments.
 
 **Methodology:**
 - **Data Collection:** 2,561 comments scraped from 11 viral YouTube videos
-- **Text Processing:** Indonesian NLP pipeline with PySastrawi stemmer, stopword removal, TF-IDF vectorization
-- **Classification:** SVM with RBF kernel (Support Vector Machine — Radial Basis Function)
+- **Text Processing:** Indonesian NLP pipeline with PySastrawi stemmer, stopword removal, and TF-IDF Bigram vectorization
+- **Classification & Tuning:** Support Vector Machine (SVM-RBF kernel) tuned via GridSearchCV
 - **Evaluation:** 75.24% accuracy, 73.46% F1-score, Fleiss' Kappa 0.8635 (inter-annotator agreement)
 
 **Deployment:** Full-stack application with FastAPI backend serving the trained model and React frontend for interactive sentiment visualization dashboard.

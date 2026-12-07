@@ -356,16 +356,16 @@ def build_pdf(filename: str) -> None:
         right_width=95,
     )
     add_entry(
-        "Sentiment Analysis of YouTube Comments - ML Research",
+        "YouTube Sentiment Evaluation (SVM &amp; GridSearchCV) - Thesis",
         "2025 - 2026",
         "Lead Researcher &amp; Full-Stack ML Engineer (Python, Scikit-learn, PySastrawi, FastAPI, React)",
         "Vercel",
         [
-            "Built a web scraping and Indonesian NLP pipeline (PySastrawi stemming, stopword removal, TF-IDF "
-            "vectorization) analyzing 2,561 comments across 11 viral YouTube videos on Joko Widodo's academic "
-            "degree discourse (Fleiss' Kappa: 0.8635).",
-            "Trained an SVM classifier with an RBF kernel achieving 75.24% accuracy and 73.46% F1-score, served "
-            "through a FastAPI REST API and interactive React visualization dashboard.",
+            "Built a web scraping and Indonesian NLP pipeline (PySastrawi, TF-IDF Bigram) analyzing 2,561 YouTube "
+            "comments across 11 viral videos for thesis research on Joko Widodo's academic degree issue "
+            "(Fleiss' Kappa: 0.8635).",
+            "Tuned an SVM (RBF kernel) classifier using GridSearchCV—achieving 75.24% accuracy and 73.46% "
+            "F1-score—and deployed via a FastAPI REST API and React dashboard.",
         ],
         right_width=95,
     )

@@ -117,14 +117,14 @@ const Experiences = () => {
               ]}
             />
             <Experience
-              title="Sentimen Ijazah"
+              title="Penilaian Sentimen Komentar YouTube (SVM & GridSearchCV)"
               sentences={[
                 lang === 'id'
-                  ? 'Riset Machine Learning Sentimen Komentar YouTube Isu Ijazah Jokowi (2.561 Komentar)'
-                  : 'Machine Learning YouTube Sentiment Analysis on Jokowi Degree Issue (2,561 Comments)',
+                  ? 'Skripsi S1: "Penilaian Sentimen Komentar YouTube Terhadap Isu Ijazah Joko Widodo Menggunakan Metode Support Vector Machine berbasis GridSearchCV" (2.561 Komentar)'
+                  : 'Thesis: "Penilaian Sentimen Komentar YouTube Terhadap Isu Ijazah Joko Widodo Menggunakan Metode Support Vector Machine berbasis GridSearchCV" (2,561 Comments)',
                 lang === 'id'
-                  ? 'Peneliti Utama & Full Stack ML · SVM-RBF (Akurasi 75.24%), PySastrawi, FastAPI, React · 2025 - 2026'
-                  : 'Lead Researcher & Full Stack ML · SVM-RBF (75.24% Acc), PySastrawi, FastAPI, React · 2025 - 2026'
+                  ? 'Peneliti Utama & Full Stack ML · SVM-RBF, TF-IDF Bigram, GridSearchCV (Akurasi 75.24% · Kappa 0.8635), PySastrawi, FastAPI, React · 2025 - 2026'
+                  : 'Lead Researcher & Full Stack ML · SVM-RBF, TF-IDF Bigram, GridSearchCV (75.24% Acc · Kappa 0.8635), PySastrawi, FastAPI, React · 2025 - 2026'
               ]}
               link="https://sentimen-ijazah.vercel.app/"
               className="mt-5"

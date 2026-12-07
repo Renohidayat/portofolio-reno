@@ -204,17 +204,17 @@ export default function SectionExperiences() {
       ]
     },
     {
-      text1: 'Analisis Sentimen',
-      text2: '2026',
-      text3: 'Machine Learning Research',
+      text1: 'Penilaian Sentimen',
+      text2: '2025 - 2026',
+      text3: 'Skripsi · SVM (RBF) & GridSearchCV · FastAPI + React',
       description:
         lang === 'id'
-          ? 'Riset NLP pemrosesan sentimen opini publik terhadap isu ijazah Presiden Jokowi dari 11 video viral YouTube (2.561 komentar). Menggunakan SVM-RBF dan PySastrawi (akurasi 75,24%, F1 73,46%, Fleiss’ Kappa 0.8635), dideploy terpadu dengan backend FastAPI dan dashboard interaktif React di Vercel.'
-          : 'NLP research analyzing public sentiment on President Jokowi’s degree controversy across 11 viral YouTube videos (2,561 comments). Uses SVM-RBF & PySastrawi (75.24% accuracy, 73.46% F1, Fleiss’ Kappa 0.8635), unified with FastAPI backend and React dashboard on Vercel.',
+          ? 'Proyek penelitian skripsi berjudul "Penilaian Sentimen Komentar YouTube Terhadap Isu Ijazah Joko Widodo Menggunakan Metode Support Vector Machine berbasis GridSearchCV" dari 11 video viral YouTube (2.561 komentar). Menggunakan PySastrawi, TF-IDF Bigram, GridSearchCV, dan SVM-RBF (akurasi 75,24%, F1 73,46%, Fleiss’ Kappa 0.8635), dideploy terpadu dengan backend FastAPI dan dashboard interaktif React di Vercel.'
+          : 'Undergraduate thesis research & full-stack ML system ("Penilaian Sentimen Komentar YouTube Terhadap Isu Ijazah Joko Widodo Menggunakan Metode Support Vector Machine berbasis GridSearchCV") across 11 viral YouTube videos (2,561 comments). Built with PySastrawi, TF-IDF Bigram, GridSearchCV, and SVM-RBF (75.24% accuracy, 73.46% F1, Fleiss’ Kappa 0.8635), deployed via FastAPI and React on Vercel.',
       color: '#F85959',
       hoverElement: <SentimenHoverPreview />,
       fullViewImage: SentimenMockup,
-      fullViewTitle: 'Riset Machine Learning: Analisis Sentimen Opini Publik',
+      fullViewTitle: 'Penilaian Sentimen Komentar YouTube (SVM & GridSearchCV)',
       link: 'https://sentimen-ijazah.vercel.app/',
       techStack: [
         { name: 'Python', icon: SiPython },

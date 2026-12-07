@@ -60,8 +60,8 @@ AI-powered travel itinerary planning platform for destinations across Indonesia.
 Tech: JavaScript, Vite, Node.js, Express, Firebase, DeepSeek AI
 Link: https://jelajah-nusantara-ai.vercel.app/
 
-### 4. Sentiment Analysis — Machine Learning Research (2026)
-NLP research analyzing public sentiment from 2,561 YouTube comments across 11 viral videos. Uses SVM-RBF classifier with PySastrawi stemmer achieving 75.24% accuracy, 73.46% F1-score, and Fleiss' Kappa 0.8635. Deployed with FastAPI backend and interactive React dashboard.
+### 4. Penilaian Sentimen Komentar YouTube — SVM & GridSearchCV Thesis Research (2025-2026)
+Undergraduate thesis & full-stack NLP app ("Penilaian Sentimen Komentar YouTube Terhadap Isu Ijazah Joko Widodo Menggunakan Metode Support Vector Machine berbasis GridSearchCV") analyzing 2,561 YouTube comments across 11 viral videos. Uses PySastrawi stemmer, TF-IDF Bigram, and GridSearchCV-tuned SVM-RBF classifier achieving 75.24% accuracy, 73.46% F1-score, and Fleiss' Kappa 0.8635. Deployed with FastAPI backend and interactive React dashboard.
 Tech: Python, Scikit-learn, FastAPI, React, Vite
 Link: https://sentimen-ijazah.vercel.app/
 
