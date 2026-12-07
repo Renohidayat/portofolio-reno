@@ -30,6 +30,7 @@ import NimexxHoverPreview from 'components/common/nimexx-hover-preview'
 import CgmiHoverPreview from 'components/common/cgmi-hover-preview'
 
 import SipenaLogo from 'assets/images/sipena-logo.png'
+import SipenaMockup from 'assets/images/sipena-mockup.jpg'
 import FebMockup1 from 'assets/images/feb-mockup-1.jpg'
 import FebMockup2 from 'assets/images/feb-mockup-2.png'
 import FebMockup3 from 'assets/images/feb-mockup-3.png'
@@ -45,7 +46,7 @@ const projects: ExperienceRowProps[] = [
     text3: 'Full Stack System Architect · Pre-Deployment',
     color: '#2E9E6C',
     hoverElement: <SipenaHoverPreview />,
-    fullViewImage: SipenaLogo,
+    fullViewImage: [SipenaMockup, SipenaLogo],
     fullViewTitle: 'SIPENA - Sistem Informasi Ujian & Absensi FEB UNSAP',
     link: 'https://github.com/Renohidayat/feb-unsap-exam',
     techStack: [

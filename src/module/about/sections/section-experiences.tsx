@@ -50,6 +50,7 @@ import IbmHoverPreview from 'components/common/ibm-hover-preview'
 import CertificateModal from 'components/common/certificate-modal'
 import LiterasiDigitalCert from 'assets/images/literasi-digital-cert.jpg'
 import SipenaLogo from 'assets/images/sipena-logo.png'
+import SipenaMockup from 'assets/images/sipena-mockup.jpg'
 import FebMockup1 from 'assets/images/feb-mockup-1.jpg'
 import FebMockup2 from 'assets/images/feb-mockup-2.png'
 import FebMockup3 from 'assets/images/feb-mockup-3.png'
@@ -146,7 +147,7 @@ export default function SectionExperiences() {
           : 'Multi-platform digital examination ecosystem (Android Flutter, iOS PWA, React Web Admin) architected and completed end-to-end (pre-deployment) in technical coordination with IT staff for FEB UNSAP examination workflows. Features serverless Firestore & Realtime DB architecture, 10s heartbeat live monitoring, background anti-cheat detection, automated PDF minutes, and batch FCM notifications.',
       color: '#2E9E6C',
       hoverElement: <SipenaHoverPreview />,
-      fullViewImage: SipenaLogo,
+      fullViewImage: [SipenaMockup, SipenaLogo],
       fullViewTitle: 'SIPENA - Sistem Informasi Ujian & Absensi FEB UNSAP',
       link: 'https://github.com/Renohidayat/feb-unsap-exam',
       techStack: [

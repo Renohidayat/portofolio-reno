@@ -55,6 +55,7 @@ rh-logo.png
 satisfied-thumbs-up.gif
 sentimen-ijazah-mockup.jpg
 sipena-logo.png
+sipena-mockup.jpg
 start-stop-engine.png
 vibe-coding-cert.png
 watch.jpg
