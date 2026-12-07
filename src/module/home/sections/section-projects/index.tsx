@@ -26,7 +26,7 @@ import {
 import SipenaHoverPreview from 'components/common/sipena-hover-preview'
 import FebUnsapHoverPreview from 'components/common/feb-unsap-hover-preview'
 import JelajahHoverPreview from 'components/common/jelajah-hover-preview'
-import NimexxHoverPreview from 'components/common/nimexx-hover-preview'
+import NimexxHoverPreview, { nimexxGalleryImages } from 'components/common/nimexx-hover-preview'
 import CgmiHoverPreview from 'components/common/cgmi-hover-preview'
 
 import SipenaLogo from 'assets/images/sipena-logo.png'
@@ -35,8 +35,6 @@ import FebMockup1 from 'assets/images/feb-mockup-1.jpg'
 import FebMockup2 from 'assets/images/feb-mockup-2.png'
 import FebMockup3 from 'assets/images/feb-mockup-3.png'
 import JelajahMockup from 'assets/images/jelajah-nusantara-mockup.png'
-import Nimexx1 from 'assets/images/nimexx-mockup-1.png'
-import Nimexx2 from 'assets/images/nimexx-mockup-2.jpg'
 import CgmiMockup from 'assets/images/cgmi-mockup.png'
 
 const projects: ExperienceRowProps[] = [
@@ -115,7 +113,7 @@ const projects: ExperienceRowProps[] = [
     text3: 'Mobile App (Flutter)',
     color: '#411719',
     hoverElement: <NimexxHoverPreview />,
-    fullViewImage: [Nimexx1, Nimexx2],
+    fullViewImage: nimexxGalleryImages,
     fullViewTitle: 'NimeXx Mobile App (Flutter & Firebase)',
     link: 'https://apkpure.com/id/nimexx/com.rennv.nimexxv2',
     techStack: [

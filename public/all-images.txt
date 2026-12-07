@@ -41,8 +41,15 @@ me-illus-hair.svg
 me-illus-top.svg
 monapro-summary.png
 morty.gif
-nimexx-mockup-1.png
-nimexx-mockup-2.jpg
+nimexx-00-feature.jpg
+nimexx-01-hero.jpg
+nimexx-02-player-hd.jpg
+nimexx-03-katalog-genre.jpg
+nimexx-04-nonton-bareng.jpg
+nimexx-05-rank-trophy.jpg
+nimexx-06-cast-tv-pc.jpg
+nimexx-07-detail-anime.jpg
+nimexx-08-koleksi-offline.jpg
 noise-transparent.png
 og-image.png
 panggilin-summary.png

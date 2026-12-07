@@ -38,7 +38,7 @@ import SipenaHoverPreview from 'components/common/sipena-hover-preview'
 import FebUnsapHoverPreview from 'components/common/feb-unsap-hover-preview'
 import SentimenHoverPreview from 'components/common/sentimen-hover-preview'
 import JelajahHoverPreview from 'components/common/jelajah-hover-preview'
-import NimexxHoverPreview from 'components/common/nimexx-hover-preview'
+import NimexxHoverPreview, { nimexxGalleryImages } from 'components/common/nimexx-hover-preview'
 import GoogleSkillsHoverPreview from 'components/common/google-skills-hover-preview'
 import VibeCodingHoverPreview from 'components/common/vibe-coding-hover-preview'
 import LiterasiDigitalHoverPreview from 'components/common/literasi-digital-hover-preview'
@@ -60,8 +60,6 @@ import Pohaci2 from 'assets/images/dapoer-pohaci-2.jpg'
 import KknIgImg from 'assets/images/kkn-ig.png'
 import JelajahMockup from 'assets/images/jelajah-nusantara-mockup.png'
 import SentimenMockup from 'assets/images/sentimen-ijazah-mockup.jpg'
-import Nimexx1 from 'assets/images/nimexx-mockup-1.png'
-import Nimexx2 from 'assets/images/nimexx-mockup-2.jpg'
 import VibeCodingCert from 'assets/images/vibe-coding-cert.png'
 import GoogleSkillsImg from 'assets/images/google-skills-badge.png'
 import ResearchGateImg from 'assets/images/researchgate-paper.png'
@@ -256,7 +254,7 @@ export default function SectionExperiences() {
           : 'Cross-platform mobile anime streaming app with clean UI, search discovery, custom video player, and cloud synchronization.',
       color: '#411719',
       hoverElement: <NimexxHoverPreview />,
-      fullViewImage: [Nimexx1, Nimexx2],
+      fullViewImage: nimexxGalleryImages,
       fullViewTitle: 'NimeXx - Aplikasi Streaming Anime (Flutter & Dart)',
       link: 'https://apkpure.com/id/nimexx/com.rennv.nimexxv2',
       techStack: [
