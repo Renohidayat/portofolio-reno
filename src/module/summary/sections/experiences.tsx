@@ -159,7 +159,7 @@ const Experiences = () => {
             <Experience
               title="NimeXx"
               sentences={['Anime Streaming Mobile Application', 'Flutter, Dart, Firebase · 2025']}
-              link="https://apkpure.com/id/nimexx/com.rennv.nimexxv2"
+              link="https://github.com/Renohidayat/Nimexx-Project"
               className="mt-5"
               techStack={[
                 { name: 'Flutter', icon: SiFlutter },

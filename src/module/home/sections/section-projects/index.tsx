@@ -115,7 +115,7 @@ const projects: ExperienceRowProps[] = [
     hoverElement: <NimexxHoverPreview />,
     fullViewImage: nimexxGalleryImages,
     fullViewTitle: 'NimeXx Mobile App (Flutter & Firebase)',
-    link: 'https://apkpure.com/id/nimexx/com.rennv.nimexxv2',
+    link: 'https://github.com/Renohidayat/Nimexx-Project',
     techStack: [
       { name: 'Flutter', icon: SiFlutter },
       { name: 'Dart', icon: SiDart },

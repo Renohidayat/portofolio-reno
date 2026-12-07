@@ -256,7 +256,7 @@ export default function SectionExperiences() {
       hoverElement: <NimexxHoverPreview />,
       fullViewImage: nimexxGalleryImages,
       fullViewTitle: 'NimeXx - Aplikasi Streaming Anime (Flutter & Dart)',
-      link: 'https://apkpure.com/id/nimexx/com.rennv.nimexxv2',
+      link: 'https://github.com/Renohidayat/Nimexx-Project',
       techStack: [
         { name: 'Flutter', icon: SiFlutter },
         { name: 'Dart', icon: SiDart },

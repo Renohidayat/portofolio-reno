@@ -164,7 +164,7 @@ M. Reno Hidayat is a Full Stack Engineer who designs, builds, and ships software
 
 **Year:** 2025
 **Role:** Mobile App Developer
-**URL:** https://apkpure.com/id/nimexx/com.rennv.nimexxv2
+**URL:** https://github.com/Renohidayat/Nimexx-Project
 **Tech Stack:** Flutter, Dart, Firebase
 
 **Description:** Cross-platform mobile anime streaming application with clean Material Design UI, search and discovery features, custom video player, and Firebase cloud synchronization.
