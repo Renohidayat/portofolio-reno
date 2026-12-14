@@ -17,6 +17,17 @@ M. Reno Hidayat is a Full Stack Engineer based in Indonesia, specializing in web
 - Home (https://renohidayat.my.id/): Interactive 3D hero with Three.js, project showcase, tech stack display, statistics, and contact section
 - About (https://renohidayat.my.id/about): Professional background, work experiences, selected projects with detailed descriptions, and certifications & publications
 - Summary (https://renohidayat.my.id/summary): Career timeline, education, CV download, tech stack, scientific publication, and certificate gallery
+- Services (https://renohidayat.my.id/layanan): Specialized web/mobile/AI development services and local Sumedang/West Java availability
+  - https://renohidayat.my.id/layanan/website-laravel-instansi
+  - https://renohidayat.my.id/layanan/aplikasi-flutter
+  - https://renohidayat.my.id/layanan/website-umkm
+  - https://renohidayat.my.id/layanan/integrasi-ai-web
+  - https://renohidayat.my.id/layanan/jasa-website-sumedang
+- Technical Articles & Case Studies (https://renohidayat.my.id/artikel):
+  - https://renohidayat.my.id/artikel/otomatisasi-surat-docx-laravel-phpword
+  - https://renohidayat.my.id/artikel/sistem-ujian-anti-cheat-flutter-firebase
+  - https://renohidayat.my.id/artikel/analisis-sentimen-youtube-svm-gridsearchcv
+  - https://renohidayat.my.id/artikel/digitalisasi-umkm-katalog-whatsapp-firebase
 
 ## Tech Stack & Skills
 

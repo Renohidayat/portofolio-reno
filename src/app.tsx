@@ -8,11 +8,17 @@ import LanguageProvider from 'context/language'
 import StateProvider, { StateContext } from 'context/state'
 import { AnimatePresence, motion } from 'framer-motion'
 import { easeDefault, routes } from 'lib/utils'
+import { getPageMetaByPath } from 'data/seo-pages'
 import { AboutTransition } from 'pages/about'
 import { HomeTransition } from 'pages/home'
 import { SummaryTransition } from 'pages/summary'
-import React, { useContext, useEffect, useRef } from 'react'
+import React, { Suspense, lazy, useContext, useEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+
+const ServicesHub = lazy(() => import('pages/services').then((m) => ({ default: m.ServicesHub })))
+const ServiceDetail = lazy(() => import('pages/services').then((m) => ({ default: m.ServiceDetail })))
+const ArticlesHub = lazy(() => import('pages/articles').then((m) => ({ default: m.ArticlesHub })))
+const ArticleDetail = lazy(() => import('pages/articles').then((m) => ({ default: m.ArticleDetail })))
 
 const Page = () => {
   const location = useLocation()
@@ -40,7 +46,12 @@ const Page = () => {
       'Portofolio resmi M. Reno Hidayat, S.Kom. — Full Stack Engineer & Lulusan Informatika Universitas Sebelas April. Mengembangkan aplikasi web, mobile (Flutter), sistem backend, dan AI.'
     let canonical = 'https://renohidayat.my.id/'
 
-    if (location.pathname === routes.about) {
+    const seoPageMeta = getPageMetaByPath(location.pathname)
+    if (seoPageMeta) {
+      title = seoPageMeta.title
+      description = seoPageMeta.description
+      canonical = seoPageMeta.canonical
+    } else if (location.pathname === routes.about) {
       title = 'About — M. Reno Hidayat | Full Stack Engineer'
       description =
         'Tentang M. Reno Hidayat, S.Kom. — Latar belakang Informatika Universitas Sebelas April, pengalaman kerja di PT SUPERMEDIA DIGITAL UTAMA (SEO Specialist), proyek klien, dan publikasi ilmiah.'
@@ -97,11 +108,17 @@ const Page = () => {
         <AnimatePresence mode="wait">
           <React.Fragment key={location.pathname}>
             <TopNav />
-            <Routes location={location} key={location.pathname}>
-              <Route index element={<HomeTransition />} />
-              <Route path={routes.about} element={<AboutTransition />} />
-              <Route path={routes.summary} element={<SummaryTransition />} />
-            </Routes>
+            <Suspense fallback={<div className="min-h-screen w-screen bg-primary" />}>
+              <Routes location={location} key={location.pathname}>
+                <Route index element={<HomeTransition />} />
+                <Route path={routes.about} element={<AboutTransition />} />
+                <Route path={routes.summary} element={<SummaryTransition />} />
+                <Route path={routes.services} element={<ServicesHub />} />
+                <Route path={`${routes.services}/:slug`} element={<ServiceDetail />} />
+                <Route path={routes.articles} element={<ArticlesHub />} />
+                <Route path={`${routes.articles}/:slug`} element={<ArticleDetail />} />
+              </Routes>
+            </Suspense>
           </React.Fragment>
         </AnimatePresence>
       )}

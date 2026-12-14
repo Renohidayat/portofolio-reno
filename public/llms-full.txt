@@ -284,6 +284,25 @@ A: 4 Dicoding AWS AI Academy certificates (Kiro SDD, AWS Cloud & Gen AI, Python,
 
 ---
 
+## Services & Technical Case Studies
+
+### Service Pages
+- https://renohidayat.my.id/layanan (Overview)
+- https://renohidayat.my.id/layanan/website-laravel-instansi
+- https://renohidayat.my.id/layanan/aplikasi-flutter
+- https://renohidayat.my.id/layanan/website-umkm
+- https://renohidayat.my.id/layanan/integrasi-ai-web
+- https://renohidayat.my.id/layanan/jasa-website-sumedang
+
+### Technical Articles
+- https://renohidayat.my.id/artikel (Overview)
+- https://renohidayat.my.id/artikel/otomatisasi-surat-docx-laravel-phpword
+- https://renohidayat.my.id/artikel/sistem-ujian-anti-cheat-flutter-firebase
+- https://renohidayat.my.id/artikel/analisis-sentimen-youtube-svm-gridsearchcv
+- https://renohidayat.my.id/artikel/digitalisasi-umkm-katalog-whatsapp-firebase
+
+---
+
 ## Contact Information
 
 - **Portfolio:** https://renohidayat.my.id/

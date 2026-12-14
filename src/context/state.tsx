@@ -50,9 +50,13 @@ const StateProvider = ({ children }: any) => {
   const mobileBreakPoint = breakPoints.md
 
   const prevWidthRef = useRef<any>()
-  const [state, setState] = useState<StateType>({
-    isSplashShow: true,
-    lenisOptions: defaultLenisOptions
+  const [state, setState] = useState<StateType>(() => {
+    const pathname = typeof window !== 'undefined' ? window.location.pathname : '/'
+    const skipSplash = pathname.startsWith('/layanan') || pathname.startsWith('/artikel')
+    return {
+      isSplashShow: !skipSplash,
+      lenisOptions: defaultLenisOptions
+    }
   })
 
   const handleReload = useDebounce(() => {

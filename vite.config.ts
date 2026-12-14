@@ -17,7 +17,14 @@ export default defineConfig(({command, mode}) => ({
   build: {
     rollupOptions: {
       output: {
-        assetFileNames: `assets/[name].[ext]`
+        assetFileNames: `assets/[name].[ext]`,
+        manualChunks: {
+          'three-vendor': ['three', '@johh/three-effectcomposer', 'three-orbit-controls'],
+          'motion-vendor': ['framer-motion', 'gsap', 'animejs'],
+          'lottie-vendor': ['react-lottie', 'lottie-web'],
+          'icons-vendor': ['react-icons'],
+          'react-vendor': ['react', 'react-dom', 'react-router-dom']
+        }
       }
     }
   },

@@ -198,9 +198,23 @@ export default function Footer({ title, linkTitle, linkTo, colorMode }: FooterPr
                 </a>
               </StaggerSlideElementMenu>
               <div
-                className="mt-6 flex flex-col items-start gap-1 font-poppins text-xs md:mt-0 md:items-end md:text-sm"
+                className="mt-6 flex flex-col items-start gap-2 font-poppins text-xs md:mt-0 md:items-end md:text-sm"
                 style={{ color: colorMode !== 'light' ? light : dark }}
               >
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 opacity-90">
+                  <Link
+                    to="/layanan"
+                    className="underline-offset-4 transition-opacity hover:underline hover:opacity-100"
+                  >
+                    Layanan
+                  </Link>
+                  <Link
+                    to="/artikel"
+                    className="underline-offset-4 transition-opacity hover:underline hover:opacity-100"
+                  >
+                    Artikel &amp; Studi Kasus
+                  </Link>
+                </div>
                 <p className="m-0 opacity-80">
                   © {new Date().getFullYear()} M. Reno Hidayat. All rights reserved.
                 </p>

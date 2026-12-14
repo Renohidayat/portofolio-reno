@@ -13,7 +13,7 @@
   "scripts": {
     "write-all-images": "node read-images.js",
     "dev": "npm run write-all-images && vite",
-    "build": "npm run write-all-images && tsc && vite build",
+    "build": "npm run write-all-images && tsc && vite build && node scripts/prerender.mjs",
     "serve": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",

@@ -84,4 +84,72 @@
       <image:caption>Profil profesional M. Reno Hidayat, S.Kom.</image:caption>
     </image:image>
   </url>
+  <!-- GENERATED:START -->
+  <url>
+    <loc>https://renohidayat.my.id/layanan</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/layanan/website-laravel-instansi</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/layanan/aplikasi-flutter</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/layanan/website-umkm</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/layanan/integrasi-ai-web</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/layanan/jasa-website-sumedang</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/artikel</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/artikel/otomatisasi-surat-docx-laravel-phpword</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/artikel/sistem-ujian-anti-cheat-flutter-firebase</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/artikel/analisis-sentimen-youtube-svm-gridsearchcv</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://renohidayat.my.id/artikel/digitalisasi-umkm-katalog-whatsapp-firebase</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- GENERATED:END -->
 </urlset>

@@ -1,0 +1,402 @@
+{
+  "siteUrl": "https://renohidayat.my.id",
+  "author": {
+    "name": "M. Reno Hidayat",
+    "fullName": "M. Reno Hidayat, S.Kom.",
+    "email": "hidayatreno085@gmail.com",
+    "whatsapp": "6282110878470",
+    "location": "Sumedang, Jawa Barat, Indonesia"
+  },
+  "services": [
+    {
+      "slug": "website-laravel-instansi",
+      "path": "/layanan/website-laravel-instansi",
+      "title": "Jasa Website Laravel & CMS Instansi | M. Reno Hidayat",
+      "h1": "Pengembangan Website Instansi, Portal Akademik, dan CMS Laravel",
+      "shortLabel": "Website Laravel & CMS",
+      "description": "Pengembangan portal resmi, sistem informasi akademik, dan CMS kustom berbasis Laravel dan MySQL dengan RBAC, otomasi dokumen DOCX, serta lapisan keamanan web dasar.",
+      "summary": "Cocok untuk kampus, fakultas, sekolah, organisasi, dan instansi yang butuh pengelolaan konten terstruktur, multi-role admin, dan layanan surat digital.",
+      "problem": "Banyak portal instansi masih mengandalkan file tersebar, formulir manual, atau CMS bawaan yang sulit disesuaikan dengan struktur organisasi dan kebutuhan akreditasi.",
+      "approach": "Saya merancang skema database relasional MySQL yang rapi, memisahkan peran admin dan superadmin lewat RBAC, serta membangun modul layanan sesuai alur kerja nyata di instansi.",
+      "deliverables": [
+        "Arsitektur database MySQL dengan migrasi terstruktur",
+        "Dashboard CMS kustom multi-role (RBAC) dan login Google OAuth",
+        "Otomatisasi pembuatan dokumen DOCX (surat mahasiswa atau administrasi) dan impor/ekspor Excel",
+        "Penerapan keamanan dasar: Content Security Policy (CSP), reCAPTCHA, dan sanitasi input HTML",
+        "Dokumentasi penggunaan admin dan serah terima kode di Git"
+      ],
+      "stack": ["Laravel 12", "PHP 8.2", "MySQL", "Tailwind CSS", "Vite", "PHPWord"],
+      "caseStudies": [
+        {
+          "title": "Portal Resmi & CMS FEB UNSAP",
+          "url": "https://feb.unsap.ac.id/",
+          "note": "30 model Eloquent, 59 migrasi database, 23 modul Admin CMS, dan 201 Blade views yang melayani 3 prodi, 1.500+ mahasiswa, 45+ dosen, serta 5.000+ alumni."
+        }
+      ],
+      "relatedArticles": ["otomatisasi-surat-docx-laravel-phpword"],
+      "faq": [
+        {
+          "q": "Apakah website Laravel ini bisa dikelola staf non-teknis?",
+          "a": "Ya. Setiap bagian seperti berita, profil, kalender akademik, beasiswa, dan folder dokumen dibuatkan modul CMS terpisah dengan hak akses per peran."
+        },
+        {
+          "q": "Apakah bisa sekaligus migrasi data dari Excel atau website lama?",
+          "a": "Bisa. Pada proyek portal FEB UNSAP, data mahasiswa dalam jumlah besar diimpor lewat integrasi Excel agar tidak perlu input satu per satu."
+        },
+        {
+          "q": "Bagaimana sistem keamanan yang diterapkan?",
+          "a": "Standar dasar yang saya pasang meliputi autentikasi Google OAuth, pemisahan hak akses RBAC, sanitasi HTML untuk mencegah XSS, reCAPTCHA, serta header Content Security Policy."
+        }
+      ]
+    },
+    {
+      "slug": "aplikasi-flutter",
+      "path": "/layanan/aplikasi-flutter",
+      "title": "Jasa Aplikasi Mobile Flutter Android & PWA | M. Reno Hidayat",
+      "h1": "Pengembangan Aplikasi Mobile Flutter Android dan React PWA",
+      "shortLabel": "Aplikasi Mobile Flutter",
+      "description": "Pengembangan aplikasi mobile Android dengan Flutter dan Dart serta versi web PWA untuk iOS, terhubung ke backend Node.js, REST API, dan Firebase.",
+      "summary": "Ditujukan untuk tim yang membutuhkan satu alur produk di Android, iOS lewat PWA, serta panel admin web untuk pemantauan data secara real-time.",
+      "problem": "Membangun aplikasi terpisah untuk Android dan iOS dari awal sering memakan biaya dan waktu dua kali lipat, padahal sebagian kasus bisa ditangani dengan Flutter dan PWA.",
+      "approach": "Aplikasi Android dibangun memakai Flutter dengan integrasi backend REST API atau Firebase, sementara pengguna iOS dan pengelola sistem dapat mengakses lewat React PWA dan dashboard admin web.",
+      "deliverables": [
+        "Aplikasi Android berbasis Flutter dan Dart dengan UI responsif",
+        "Integrasi REST API, autentikasi pengguna, atau Firebase (Firestore, Realtime DB, Auth)",
+        "Notifikasi push melalui Firebase Cloud Messaging (FCM)",
+        "Opsi web PWA untuk pengguna iOS dan dashboard admin berbasis React",
+        "Build APK siap uji dan dokumentasi repositori"
+      ],
+      "stack": ["Flutter", "Dart", "Firebase", "Node.js", "React PWA", "REST API"],
+      "caseStudies": [
+        {
+          "title": "SIPENA (Sistem Informasi Ujian & Absensi)",
+          "url": "https://github.com/Renohidayat/feb-unsap-exam",
+          "note": "Ekosistem Android Flutter, iOS React PWA, dan Web Admin React dengan pemantauan heartbeat 10 detik, deteksi perpindahan aplikasi, notifikasi FCM, serta ekspor PDF berita acara (pre-deployment)."
+        },
+        {
+          "title": "NimeXx Mobile App",
+          "url": "https://github.com/Renohidayat/Nimexx-Project",
+          "note": "Aplikasi streaming mobile Flutter dengan katalog pencarian, pemutar video kustom, dan sinkronisasi Firebase."
+        }
+      ],
+      "relatedArticles": ["sistem-ujian-anti-cheat-flutter-firebase"],
+      "faq": [
+        {
+          "q": "Kenapa menggabungkan Flutter Android dengan React PWA untuk iOS?",
+          "a": "Cara ini memungkinkan pengguna iOS langsung membuka aplikasi dari browser tanpa proses distribusi toko aplikasi yang panjang, sambil tetap memberi pengalaman native di Android."
+        },
+        {
+          "q": "Apakah mendukung pemantauan status pengguna secara real-time?",
+          "a": "Ya. Firebase Realtime Database cocok dipakai untuk heartbeat status koneksi maupun pembaruan data langsung di panel admin, seperti yang diterapkan pada SIPENA."
+        }
+      ]
+    },
+    {
+      "slug": "website-umkm",
+      "path": "/layanan/website-umkm",
+      "title": "Jasa Website Katalog UMKM & Order WhatsApp | M. Reno Hidayat",
+      "h1": "Pembuatan Website Katalog UMKM dengan Order WhatsApp 1-Klik",
+      "shortLabel": "Website Katalog UMKM",
+      "description": "Pembuatan etalase web ringan dan cepat untuk UMKM kuliner maupun produk lokal, dilengkapi katalog produk, integrasi Google Maps, dan pemesanan WhatsApp 1-klik.",
+      "summary": "Membantu pemilik usaha memiliki tautan katalog rapi yang mudah dibagikan di bio Instagram, TikTok, dan WhatsApp tanpa biaya server bulanan yang berat.",
+      "problem": "Banyak UMKM mengirim foto menu satu per satu di chat dan tidak punya satu halaman jelas yang memuat daftar produk, harga, dan lokasi toko.",
+      "approach": "Saya membuat web etalase mobile-first di hosting statis seperti Firebase Hosting agar cepat dibuka dari HP, dengan tombol pesan yang langsung mengisi format chat WhatsApp pemilik usaha.",
+      "deliverables": [
+        "Halaman katalog produk responsif dan ramah layar ponsel",
+        "Tombol pesan WhatsApp 1-klik dengan pesan produk terisi otomatis",
+        "Tautan lokasi Google Maps, Instagram, dan TikTok usaha",
+        "Deploy ke Firebase Hosting beserta pengaturan SEO dasar",
+        "Panduan singkat penggunaan dan serah terima kepada pemilik usaha"
+      ],
+      "stack": ["Tailwind CSS", "JavaScript", "HTML5", "Firebase Hosting", "Google Maps"],
+      "caseStudies": [
+        {
+          "title": "Dapoer Sari Pohaci (KKN Desa Serang)",
+          "url": "https://dapoer-saripohaci.web.app/",
+          "note": "Etalase 12 SKU jajanan tradisional (Rp10.000-Rp17.000) dengan pemesanan WhatsApp otomatis dan integrasi Google Maps, disertai pendampingan langsung ke pemilik usaha."
+        }
+      ],
+      "relatedArticles": ["digitalisasi-umkm-katalog-whatsapp-firebase"],
+      "faq": [
+        {
+          "q": "Apakah harus bayar sewa server mahal tiap bulan?",
+          "a": "Tidak harus. Untuk katalog statis tanpa transaksi pembayaran otomatis, paket gratis Firebase Hosting biasanya sudah cukup untuk trafik UMKM tahap awal."
+        },
+        {
+          "q": "Apakah pesanan langsung masuk ke WhatsApp saya?",
+          "a": "Ya. Saat pelanggan memilih produk dan menekan tombol pesan, WhatsApp langsung terbuka dengan nama produk dan jumlah pesanan yang siap dikirim."
+        }
+      ]
+    },
+    {
+      "slug": "integrasi-ai-web",
+      "path": "/layanan/integrasi-ai-web",
+      "title": "Jasa Integrasi AI, REST API Python & Node.js | M. Reno Hidayat",
+      "h1": "Integrasi API AI, Machine Learning, dan Aplikasi Web Full-Stack",
+      "shortLabel": "Integrasi AI & API",
+      "description": "Pengembangan aplikasi web berbasis integrasi LLM API (seperti DeepSeek), REST API FastAPI/Node.js, serta dashboard visualisasi hasil model machine learning.",
+      "summary": "Untuk produk yang membutuhkan pengolahan teks Bahasa Indonesia, klasifikasi sentimen, atau fitur asisten berbasis LLM yang terhubung ke antarmuka web.",
+      "problem": "Model machine learning yang hanya berhenti di notebook atau prompt mentah tanpa API dan UI sulit dipakai langsung oleh pengguna akhir maupun tim pengambil keputusan.",
+      "approach": "Saya membungkus alur pemrosesan data atau pemanggilan LLM ke dalam endpoint FastAPI atau Express yang terstruktur, lalu menghubungkannya ke frontend React atau Vite untuk visualisasi interaktif.",
+      "deliverables": [
+        "REST API backend memakai FastAPI (Python) atau Express (Node.js)",
+        "Pipeline NLP Bahasa Indonesia (preprocessing PySastrawi, TF-IDF, dan evaluasi model)",
+        "Integrasi API LLM dengan format keluaran terstruktur",
+        "Antarmuka web interaktif dengan grafik Chart.js atau peta Leaflet.js",
+        "Deploy frontend dan API (Vercel Serverless atau hosting sesuai kebutuhan)"
+      ],
+      "stack": ["Python", "FastAPI", "Scikit-learn", "PySastrawi", "Node.js", "Express", "React", "DeepSeek AI"],
+      "caseStudies": [
+        {
+          "title": "Penilaian Sentimen Komentar YouTube (Skripsi)",
+          "url": "https://sentimen-ijazah.vercel.app/",
+          "note": "Klasifikasi 2.561 komentar memakai PySastrawi, TF-IDF Bigram, dan SVM-RBF GridSearchCV (akurasi 75,24%, F1-score 73,46%, Fleiss' Kappa 0,8635) lewat FastAPI dan React."
+        },
+        {
+          "title": "Jelajah Nusantara AI",
+          "url": "https://jelajah-nusantara-ai.vercel.app/",
+          "note": "Perencana perjalanan berbasis DeepSeek AI, peta Leaflet.js, grafik anggaran Chart.js, dan Firebase pada monorepo Vercel Serverless."
+        }
+      ],
+      "relatedArticles": ["analisis-sentimen-youtube-svm-gridsearchcv"],
+      "faq": [
+        {
+          "q": "Apakah model machine learning bisa dihubungkan ke frontend yang sudah ada?",
+          "a": "Bisa. Model disimpan lalu disajikan melalui endpoint REST API FastAPI sehingga frontend React, Laravel, maupun Flutter tinggal memanggilnya lewat HTTP."
+        },
+        {
+          "q": "Apakah teks berbahasa Indonesia memerlukan preprocessing khusus?",
+          "a": "Ya. Untuk komentar media sosial berbahasa Indonesia, pembersihan teks, stopword removal, dan stemming PySastrawi membantu mengurangi variasi kata sebelum masuk ke pembobotan TF-IDF."
+        }
+      ]
+    },
+    {
+      "slug": "jasa-website-sumedang",
+      "path": "/layanan/jasa-website-sumedang",
+      "title": "Jasa Website & Aplikasi Sumedang - Jawa Barat | M. Reno Hidayat",
+      "h1": "Jasa Pembuatan Website dan Aplikasi di Sumedang dan Jawa Barat",
+      "shortLabel": "Sumedang & Jawa Barat",
+      "description": "Layanan pengembangan website, sistem informasi, aplikasi Flutter, dan SEO teknis dasar untuk instansi, kampus, serta UMKM di Sumedang dan Jawa Barat.",
+      "summary": "Berbasis langsung di Sumedang dengan pengalaman proyek nyata di lingkungan kampus, pemerintah daerah, dan UMKM lokal, serta terbuka untuk kolaborasi remote di Jawa Barat maupun nasional.",
+      "problem": "Instansi daerah dan pelaku usaha lokal sering kesulitan menemukan developer yang bisa diajak diskusi kebutuhan langsung, memahami alur administrasi lokal, dan tetap rapi secara teknis.",
+      "approach": "Karena berdomisili di Sumedang, saya bisa berkoordinasi tatap muka untuk kebutuhan sekitar Sumedang atau rapat daring terjadwal untuk wilayah Bandung dan kota lain.",
+      "deliverables": [
+        "Diskusi kebutuhan awal dan pemetaan fitur sesuai alur kerja lokal",
+        "Pembuatan website instansi/CMS (Laravel), web katalog UMKM (Firebase), atau aplikasi mobile (Flutter)",
+        "Pengaturan SEO dasar (title, meta description, sitemap, Google Search Console)",
+        "Pelatihan penggunaan singkat dan dokumentasi pengelolaan"
+      ],
+      "stack": ["Laravel 12", "React", "Flutter", "MySQL", "Firebase", "SEO Dasar"],
+      "caseStudies": [
+        {
+          "title": "Portal Resmi & CMS FEB UNSAP (Sumedang)",
+          "url": "https://feb.unsap.ac.id/",
+          "note": "Portal akademik dan 23 modul CMS untuk 3 prodi dan 1.500+ mahasiswa Universitas Sebelas April."
+        },
+        {
+          "title": "CGMI Assessment (Kabupaten Sumedang)",
+          "url": "https://cgmi-assessmentt.web.app/",
+          "note": "Aplikasi web pengukuran indeks kematangan tata kelola kolaborasi instansi pemerintah daerah (30 indikator, 6 dimensi, Radar Chart.js)."
+        },
+        {
+          "title": "Dapoer Sari Pohaci (Desa Serang, Sumedang)",
+          "url": "https://dapoer-saripohaci.web.app/",
+          "note": "Digitalisasi katalog 12 SKU UMKM kuliner dengan order WhatsApp 1-klik dan pendampingan langsung."
+        }
+      ],
+      "relatedArticles": [
+        "otomatisasi-surat-docx-laravel-phpword",
+        "digitalisasi-umkm-katalog-whatsapp-firebase"
+      ],
+      "faq": [
+        {
+          "q": "Apakah bisa diskusi langsung di wilayah Sumedang?",
+          "a": "Ya, untuk wilayah Sumedang diskusi kebutuhan maupun serah terima dapat dijadwalkan tatap muka. Untuk wilayah Bandung dan luar kota dapat berjalan remote lewat Google Meet atau Zoom."
+        },
+        {
+          "q": "Apakah website yang dibuat sudah disiapkan untuk muncul di Google?",
+          "a": "Ya. Setiap website menyertakan struktur heading semantik, meta tag dasar, sitemap XML, dan bantuan pendaftaran awal ke Google Search Console."
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "otomatisasi-surat-docx-laravel-phpword",
+      "path": "/artikel/otomatisasi-surat-docx-laravel-phpword",
+      "title": "Otomatisasi Surat DOCX di Laravel 12 dengan PHPWord | M. Reno Hidayat",
+      "h1": "Otomatisasi Surat Mahasiswa DOCX di Laravel 12 dengan PHPWord",
+      "description": "Catatan teknis merancang layanan pengajuan surat digital dan pembuatan dokumen DOCX otomatis pada portal resmi FEB UNSAP dengan Laravel 12, MySQL, Google OAuth, dan RBAC.",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-12-14",
+      "readingTime": "5 menit baca",
+      "category": "Backend & Laravel",
+      "projectName": "Website FEB UNSAP",
+      "projectUrl": "https://feb.unsap.ac.id/",
+      "relatedService": "website-laravel-instansi",
+      "intro": "Pada pembangunan ulang portal resmi dan CMS Fakultas Ekonomi dan Bisnis UNSAP (feb.unsap.ac.id), salah satu kebutuhan yang paling sering dipakai mahasiswa dan staf adalah pengajuan surat administrasi tanpa harus mengetik ulang format dokumen setiap kali ada permohonan masuk.",
+      "sections": [
+        {
+          "heading": "Masalah di Alur Manual",
+          "paragraphs": [
+            "Sebelum terotomatisasi, mahasiswa harus mengirim data identitas dan keperluan surat secara terpisah, lalu staf akademik menyalin ulang nama, NIM, program studi, serta nomor surat ke file Microsoft Word. Cara ini rawan salah ketik ketika jumlah permintaan meningkat.",
+            "Di sisi lain, portal fakultas melayani 3 program studi (Manajemen, Akuntansi, dan Magister Manajemen), lebih dari 1.500 mahasiswa, 45+ dosen, dan 5.000+ alumni. Format surat perlu konsisten mengikuti kop dan tata naskah fakultas."
+          ]
+        },
+        {
+          "heading": "Arsitektur Data dan Autentikasi",
+          "paragraphs": [
+            "Portal dibangun menggunakan Laravel 12, PHP 8.2, MySQL, dan Tailwind CSS dengan total 30 model Eloquent, 59 migrasi database, 64 controller (23 modul Admin CMS), dan 201 tampilan Blade.",
+            "Untuk memisahkan akses antara mahasiswa, admin, dan superadmin, sistem menerapkan autentikasi Google OAuth (Laravel Socialite) dan Multi-Role RBAC. Mahasiswa hanya dapat mengakses dan melihat status pengajuannya sendiri, sedangkan staf memverifikasi serta memproses permohonan melalui dashboard."
+          ]
+        },
+        {
+          "heading": "Pembuatan Dokumen DOCX dengan PHPWord",
+          "paragraphs": [
+            "Alih-alih membangun ulang layout surat dari HTML yang sering bergeser saat dicetak, saya memakai template DOCX resmi yang memiliki placeholder variabel. Library PHPWord (TemplateProcessor) mengisi data dari database ke dalam placeholder tersebut lalu menghasilkan file DOCX siap periksa dan cetak.",
+            "Keuntungannya adalah staf administrasi tetap bisa membuka dokumen di Microsoft Word jika suatu saat ada penyesuaian minor atau penambahan catatan sebelum ditandatangani."
+          ],
+          "codeLabel": "Contoh alur TemplateProcessor PHPWord",
+          "code": "use PhpOffice\\PhpWord\\TemplateProcessor;\n\n$template = new TemplateProcessor(storage_path('app/templates/surat_aktif.docx'));\n$template->setValue('nama', $pengajuan->nama);\n$template->setValue('nim', $pengajuan->nim);\n$template->setValue('prodi', $pengajuan->prodi->nama);\n$template->setValue('nomor_surat', $pengajuan->nomor_surat);\n\n$outputPath = storage_path('app/temp/surat_' . $pengajuan->id . '.docx');\n$template->saveAs($outputPath);"
+        },
+        {
+          "heading": "Pengamanan Dasar Aplikasi",
+          "paragraphs": [
+            "Karena portal menyimpan data akademik dan diakses publik, saya menambahkan beberapa lapisan pengamanan dasar: Spatie Content Security Policy (CSP), validasi reCAPTCHA pada formulir publik, serta sanitasi konten HTML dengan Mews Purifier untuk mengurangi risiko XSS dari input rich text di CMS."
+          ]
+        },
+        {
+          "heading": "Ringkasan Praktis",
+          "paragraphs": [
+            "Pendekatan template DOCX terbukti jauh lebih mudah dirawat bersama staf kampus dibanding generator PDF statis yang butuh ubah kode tiap kali kop surat berganti. Cukup perbarui file template di penyimpanan server tanpa merombak struktur controller."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sistem-ujian-anti-cheat-flutter-firebase",
+      "path": "/artikel/sistem-ujian-anti-cheat-flutter-firebase",
+      "title": "Arsitektur Ujian Anti-Cheat Flutter & Firebase | M. Reno Hidayat",
+      "h1": "Merancang Sistem Ujian Real-Time dan Anti-Cheat dengan Flutter, React PWA, dan Firebase",
+      "description": "Pembahasan arsitektur multi-platform SIPENA (pre-deployment): klien Android Flutter, iOS React PWA, dashboard admin, heartbeat 10 detik, dan berita acara PDF otomatis.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-14",
+      "readingTime": "5 menit baca",
+      "category": "Mobile & Architecture",
+      "projectName": "SIPENA (feb-unsap-exam)",
+      "projectUrl": "https://github.com/Renohidayat/feb-unsap-exam",
+      "relatedService": "aplikasi-flutter",
+      "intro": "SIPENA adalah proyek sistem ujian dan absensi digital multi-platform yang saya bangun dalam koordinasi teknis bersama staf IT FEB UNSAP. Saat ini seluruh kode dan arsitektur sudah selesai pada tahap pre-deployment, menunggu pengajuan serta peluncuran resmi fakultas.",
+      "sections": [
+        {
+          "heading": "Kenapa Memilih Arsitektur Hybrid Flutter dan PWA",
+          "paragraphs": [
+            "Peserta ujian tidak selalu memakai perangkat Android yang sama. Sebagian menggunakan iPhone, sedangkan pengawas dan admin memantau jalannya ujian dari layar laptop.",
+            "Karena itu SIPENA dibagi menjadi tiga klien yang terhubung ke backend Node.js dan Firebase yang sama: aplikasi Android (Flutter), Progressive Web App untuk pengguna iOS (React PWA), dan dashboard Web Admin (React)."
+          ]
+        },
+        {
+          "heading": "Memisahkan Firestore dan Realtime Database",
+          "paragraphs": [
+            "Bank soal, sesi ujian, profil peserta, dan riwayat jawaban disimpan di Cloud Firestore karena strukturnya cocok untuk dokumen dan kueri terindeks.",
+            "Sementara itu, pemantauan status aktif peserta memakai Firebase Realtime Database. Setiap klien mengirim sinyal heartbeat setiap 10 detik sehingga pengawas dapat langsung mendeteksi peserta yang terputus koneksinya tanpa membebani penulisan dokumen di Firestore."
+          ]
+        },
+        {
+          "heading": "Deteksi Aktivitas Mencurigakan dan Notifikasi",
+          "paragraphs": [
+            "Pada sisi klien, aplikasi mendeteksi peristiwa perpindahan aplikasi di latar belakang maupun percobaan perekaman layar sebagai indikator pelanggaran selama sesi berlangsung. Peristiwa tersebut tercatat ke sistem agar pengawas dapat melihat riwayat kejadian tiap peserta.",
+            "Untuk pengumuman sesi atau peringatan mendadak, backend memakai Firebase Cloud Messaging (FCM) secara batch sehingga pesan dapat dikirim ke peserta tanpa proses manual satu per satu."
+          ]
+        },
+        {
+          "heading": "Pelaporan Berita Acara PDF Otomatis",
+          "paragraphs": [
+            "Setelah ujian berakhir, sistem menyusun rekap kehadiran dan berita acara dalam format PDF secara otomatis. Hal ini memangkas waktu rekapitulasi manual yang sebelumnya rawan terlewat ketika beberapa kelas diuji dalam hari yang sama."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "analisis-sentimen-youtube-svm-gridsearchcv",
+      "path": "/artikel/analisis-sentimen-youtube-svm-gridsearchcv",
+      "title": "Pipeline Sentimen YouTube SVM GridSearchCV & FastAPI | M. Reno Hidayat",
+      "h1": "Pipeline Analisis Sentimen Komentar YouTube: PySastrawi, TF-IDF Bigram, dan SVM GridSearchCV",
+      "description": "Ringkasan teknis skripsi dan aplikasi web full-stack analisis 2.561 komentar YouTube menggunakan NLP Bahasa Indonesia, SVM-RBF berbasis GridSearchCV, FastAPI, dan React.",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-14",
+      "readingTime": "6 menit baca",
+      "category": "Machine Learning & NLP",
+      "projectName": "Penilaian Sentimen Komentar YouTube",
+      "projectUrl": "https://sentimen-ijazah.vercel.app/",
+      "relatedService": "integrasi-ai-web",
+      "intro": "Artikel ini merangkum alur teknis di balik penelitian skripsi saya berjudul \"Penilaian Sentimen Komentar YouTube Terhadap Isu Ijazah Joko Widodo Menggunakan Metode Support Vector Machine berbasis GridSearchCV\", mulai dari pengolahan data komentar mentah sampai disajikan lewat REST API FastAPI dan dashboard React.",
+      "sections": [
+        {
+          "heading": "Pengumpulan dan Validasi Pelabelan Data",
+          "paragraphs": [
+            "Dataset terdiri dari 2.561 komentar yang dikumpulkan dari 11 video viral YouTube. Komentar media sosial penuh singkatan, tanda baca berulang, serta istilah informal sehingga konsistensi label sangat menentukan mutu model.",
+            "Tingkat kesepakatan antar pelabel diukur menggunakan Fleiss' Kappa dan menghasilkan nilai 0,8635, yang menunjukkan kesepakatan tinggi sebelum data masuk ke tahap pelatihan."
+          ]
+        },
+        {
+          "heading": "Preprocessing Bahasa Indonesia dan TF-IDF Bigram",
+          "paragraphs": [
+            "Setiap komentar melewati pembersihan teks, penghapusan stopword, dan stemming dengan PySastrawi agar bentuk kata berimbuhan kembali ke kata dasar.",
+            "Setelah bersih, teks diubah menjadi fitur numerik memakai TF-IDF Bigram. Pemakaian bigram membantu menangkap pasangan kata yang maknanya berubah saat dipisah, misalnya frasa negasi di depan kata sifat."
+          ]
+        },
+        {
+          "heading": "Optimasi SVM-RBF dengan GridSearchCV",
+          "paragraphs": [
+            "Model klasifikasi memakai Support Vector Machine dengan kernel RBF. Agar tidak menebak hyperparameter secara manual, pencarian kombinasi parameter terbaik dilakukan lewat GridSearchCV.",
+            "Hasil evaluasi akhir mencatat akurasi 75,24% dan F1-score 73,46% pada dataset komentar tersebut."
+          ]
+        },
+        {
+          "heading": "Deployment Lewat FastAPI dan React",
+          "paragraphs": [
+            "Supaya model bisa dicoba tanpa menjalankan notebook Python, pipeline vectorization dan klasifikasi dibungkus menjadi REST API memakai FastAPI. Di sisi antarmuka, aplikasi React (Vite dan Tailwind CSS) menampilkan ringkasan distribusi sentimen serta pengujian kalimat secara interaktif di sentimen-ijazah.vercel.app."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "digitalisasi-umkm-katalog-whatsapp-firebase",
+      "path": "/artikel/digitalisasi-umkm-katalog-whatsapp-firebase",
+      "title": "Katalog UMKM WhatsApp 1-Klik di Firebase Hosting | M. Reno Hidayat",
+      "h1": "Digitalisasi Katalog UMKM 12 SKU dengan Pemesanan WhatsApp 1-Klik di Firebase Hosting",
+      "description": "Studi kasus pembuatan etalase web Dapoer Sari Pohaci saat KKN Tematik Desa Serang 2026: 12 SKU produk, order WhatsApp otomatis, Google Maps, dan serah terima ke pemilik usaha.",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-14",
+      "readingTime": "4 menit baca",
+      "category": "Web & UMKM",
+      "projectName": "Dapoer Sari Pohaci",
+      "projectUrl": "https://dapoer-saripohaci.web.app/",
+      "relatedService": "website-umkm",
+      "intro": "Saat menjalani KKN Tematik Universitas Sebelas April di Desa Serang (Januari sampai Februari 2026), saya membangun etalase web sederhana untuk UMKM kuliner tradisional Dapoer Sari Pohaci. Tujuannya spesifik: memudahkan calon pembeli melihat daftar produk dan langsung memesan lewat WhatsApp tanpa harus bertanya harga satu per satu.",
+      "sections": [
+        {
+          "heading": "Menjaga Solusi Tetap Realistis untuk Pemilik Usaha",
+          "paragraphs": [
+            "Kesalahan umum saat membuat website untuk UMKM kecil adalah memasang keranjang belanja, payment gateway, dan panel admin yang terlalu rumit hingga akhirnya tidak pernah dipakai lagi setelah pendampingan selesai.",
+            "Karena transaksi harian pemilik usaha sudah terbiasa berjalan lewat WhatsApp, solusi terbaik adalah katalog 12 SKU produk (harga Rp10.000 sampai Rp17.000) yang bermuara ke pesan WhatsApp otomatis."
+          ]
+        },
+        {
+          "heading": "Pemesanan WhatsApp 1-Klik dan Integrasi Lokasi",
+          "paragraphs": [
+            "Setiap kartu produk dirancang memakai Tailwind CSS agar nyaman diakses dari layar ponsel. Saat pembeli memilih tombol pesan, tautan wa.me akan terbuka dengan teks nama produk yang sudah terisi otomatis.",
+            "Halaman juga menautkan titik Google Maps serta kanal Instagram dan TikTok usaha sehingga informasi kontak, katalog, dan lokasi berkumpul di satu tautan."
+          ]
+        },
+        {
+          "heading": "Hosting Ringan dan Serah Terima Lapangan",
+          "paragraphs": [
+            "Etalase di-deploy ke Firebase Hosting agar cepat dibuka dan tidak membebani pemilik usaha dengan tagihan server bulanan. Setelah selesai, saya melakukan pendampingan langsung dan serah terima banner promosi ke pemilik usaha, yang turut terdokumentasi dalam 4 video Reels dengan total 2.628 views di akun arsip KKN."
+          ]
+        }
+      ]
+    }
+  ]
+}
