@@ -1,6 +1,8 @@
 import React from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi'
+import withTransition, { PageProps } from 'components/common/with-transition'
+import useMenuChange from 'hooks/use-menu-change'
 import { articles, getArticleBySlug, getServiceBySlug, seoAuthor } from 'data/seo-pages'
 
 function ArticleFooter() {
@@ -32,9 +34,14 @@ function ArticleFooter() {
   )
 }
 
-export function ArticlesHub() {
+export function ArticlesHub({ asPreview }: PageProps) {
+  const scopeComponentWhenMenuChange = useMenuChange({ asPreview })
+
   return (
-    <main className="min-h-screen w-full bg-primary pt-28 font-poppins text-secondary">
+    <main
+      ref={scopeComponentWhenMenuChange}
+      className="min-h-screen w-full max-w-full overflow-x-hidden bg-primary pt-28 font-poppins text-secondary"
+    >
       <div className="CONTAINER max-w-4xl pb-20">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-secondary/70">
           <Link to="/" className="hover:text-yellow-300">
@@ -50,7 +57,7 @@ export function ArticlesHub() {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-secondary/85 sm:text-lg">
             Catatan implementasi langsung dari proyek yang pernah saya kerjakan: arsitektur database,
-            aplikasi mobile real-time, pipeline NLP Bahasa Indonesia, hingga digitalisasi UMKM.
+            aplikasi mobile real-time, pipeline NLP Bahasa Indonesia, SEO teknis, dan otomasi WhatsApp.
           </p>
         </header>
 
@@ -89,13 +96,17 @@ export function ArticlesHub() {
   )
 }
 
-export function ArticleDetail() {
+export function ArticleDetail({ asPreview }: PageProps) {
+  const scopeComponentWhenMenuChange = useMenuChange({ asPreview })
   const { slug } = useParams<{ slug: string }>()
   const article = getArticleBySlug(slug)
 
   if (!article) {
     return (
-      <main className="min-h-screen w-full bg-primary pt-32 font-poppins text-secondary">
+      <main
+        ref={scopeComponentWhenMenuChange}
+        className="min-h-screen w-full max-w-full overflow-x-hidden bg-primary pt-32 font-poppins text-secondary"
+      >
         <div className="CONTAINER max-w-3xl pb-24">
           <h1 className="font-display text-3xl text-white">Artikel tidak ditemukan</h1>
           <p className="mt-3 text-secondary/80">
@@ -116,9 +127,13 @@ export function ArticleDetail() {
 
   const relatedService = getServiceBySlug(article.relatedService)
   const otherArticles = articles.filter((a) => a.slug !== article.slug)
+  const hasProjectImage = article.ogImage && article.ogImage !== '/og-image-v2.jpg'
 
   return (
-    <main className="min-h-screen w-full bg-primary pt-28 font-poppins text-secondary">
+    <main
+      ref={scopeComponentWhenMenuChange}
+      className="min-h-screen w-full max-w-full overflow-x-hidden bg-primary pt-28 font-poppins text-secondary"
+    >
       <article className="CONTAINER max-w-3xl pb-20">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-secondary/70">
           <Link to="/" className="hover:text-yellow-300">
@@ -158,6 +173,20 @@ export function ArticleDetail() {
           {article.intro}
         </p>
 
+        {hasProjectImage && (
+          <figure className="mt-8 border border-white/10 bg-[#121212] p-2">
+            <img
+              src={article.ogImage}
+              alt={article.ogImageAlt}
+              loading="lazy"
+              className="max-h-[420px] w-full object-contain"
+            />
+            <figcaption className="px-2 pt-2 text-xs text-secondary/65">
+              {article.ogImageAlt}
+            </figcaption>
+          </figure>
+        )}
+
         <div className="mt-10 flex flex-col gap-10">
           {article.sections.map((section, idx) => (
             <section key={idx}>
@@ -187,8 +216,45 @@ export function ArticleDetail() {
           ))}
         </div>
 
+        <aside className="mt-14 flex flex-col gap-4 border-t border-b border-white/10 py-6 sm:flex-row sm:items-center">
+          <img
+            src={seoAuthor.avatar}
+            alt={seoAuthor.fullName}
+            loading="lazy"
+            className="h-16 w-16 shrink-0 rounded-full object-cover"
+          />
+          <div className="text-sm">
+            <p className="m-0 font-semibold text-white">{seoAuthor.fullName}</p>
+            <p className="m-0 mt-1 text-xs leading-relaxed text-secondary/80">
+              Full Stack Software Engineer (S1 Informatika UNSAP) dan Search Engine Optimization
+              Specialist di PT SUPERMEDIA DIGITAL UTAMA.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              <Link to="/about" className="text-yellow-300 hover:underline">
+                Profil &amp; Pengalaman
+              </Link>
+              <a
+                href={seoAuthor.researchGateUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-secondary/80 hover:text-yellow-300 hover:underline"
+              >
+                Publikasi ResearchGate
+              </a>
+              <a
+                href={seoAuthor.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-secondary/80 hover:text-yellow-300 hover:underline"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </aside>
+
         {relatedService && (
-          <section className="mt-14 border border-white/15 p-6">
+          <section className="mt-10 border border-white/15 p-6">
             <p className="m-0 text-xs text-yellow-300">Layanan terkait</p>
             <h2 className="m-0 mt-1 text-xl font-semibold text-white">
               {relatedService.shortLabel}
@@ -224,4 +290,6 @@ export function ArticleDetail() {
   )
 }
 
+export const ArticlesHubTransition = React.memo(withTransition(ArticlesHub))
+export const ArticleDetailTransition = React.memo(withTransition(ArticleDetail))
 export default ArticlesHub

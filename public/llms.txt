@@ -22,12 +22,16 @@ M. Reno Hidayat is a Full Stack Engineer based in Indonesia, specializing in web
   - https://renohidayat.my.id/layanan/aplikasi-flutter
   - https://renohidayat.my.id/layanan/website-umkm
   - https://renohidayat.my.id/layanan/integrasi-ai-web
+  - https://renohidayat.my.id/layanan/bot-whatsapp-otomasi
+  - https://renohidayat.my.id/layanan/jasa-seo-teknis-adsense
   - https://renohidayat.my.id/layanan/jasa-website-sumedang
 - Technical Articles & Case Studies (https://renohidayat.my.id/artikel):
   - https://renohidayat.my.id/artikel/otomatisasi-surat-docx-laravel-phpword
   - https://renohidayat.my.id/artikel/sistem-ujian-anti-cheat-flutter-firebase
   - https://renohidayat.my.id/artikel/analisis-sentimen-youtube-svm-gridsearchcv
   - https://renohidayat.my.id/artikel/digitalisasi-umkm-katalog-whatsapp-firebase
+  - https://renohidayat.my.id/artikel/prerender-vite-spa-dan-llms-txt-seo
+  - https://renohidayat.my.id/artikel/alur-bot-whatsapp-bisnis-dan-integrasi-api
 
 ## Tech Stack & Skills
 

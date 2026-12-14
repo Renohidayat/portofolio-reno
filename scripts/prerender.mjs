@@ -24,7 +24,7 @@ function replaceMeta(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html
 }
 
-function buildPageHtml({ title, description, canonical, jsonLd, rootInnerHtml }) {
+function buildPageHtml({ title, description, canonical, ogImage, ogImageAlt, jsonLd, rootInnerHtml }) {
   let out = baseHtml
 
   out = replaceMeta(out, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
@@ -68,6 +68,35 @@ function buildPageHtml({ title, description, canonical, jsonLd, rootInnerHtml })
     /<meta\s+name="twitter:description"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`
   )
+  if (ogImage) {
+    out = replaceMeta(
+      out,
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image" content="${escapeHtml(ogImage)}" />`
+    )
+    out = replaceMeta(
+      out,
+      /<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" />`
+    )
+    out = replaceMeta(
+      out,
+      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
+    )
+  }
+  if (ogImageAlt) {
+    out = replaceMeta(
+      out,
+      /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />`
+    )
+    out = replaceMeta(
+      out,
+      /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`
+    )
+  }
 
   if (jsonLd) {
     out = out.replace(
@@ -187,6 +216,7 @@ generatedUrls.push({ loc: `${siteUrl}/layanan`, priority: '0.9', changefreq: 'mo
 // /layanan/:slug
 for (const svc of data.services) {
   const canonical = `${siteUrl}${svc.path}`
+  const fullOgImage = `${siteUrl}${svc.ogImage || '/og-image-v2.jpg'}`
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -194,6 +224,7 @@ for (const svc of data.services) {
       name: svc.h1,
       description: svc.description,
       url: canonical,
+      image: fullOgImage,
       serviceType: svc.shortLabel,
       provider: personRef,
       areaServed: svc.slug === 'jasa-website-sumedang' ? 'Sumedang, Jawa Barat, Indonesia' : 'Indonesia'
@@ -218,9 +249,15 @@ for (const svc of data.services) {
     }
   ]
 
+  const imageHtml =
+    svc.ogImage && svc.ogImage !== '/og-image-v2.jpg'
+      ? `<figure><img src="${escapeHtml(fullOgImage)}" alt="${escapeHtml(svc.ogImageAlt)}" style="max-width:100%;height:auto;" /><figcaption>${escapeHtml(svc.ogImageAlt)}</figcaption></figure>`
+      : ''
+
   const rootInnerHtml = wrapStaticShell(`
     <h1>${escapeHtml(svc.h1)}</h1>
     <p>${escapeHtml(svc.summary)}</p>
+    ${imageHtml}
     <h2>Masalah yang Biasa Dihadapi</h2>
     <p>${escapeHtml(svc.problem)}</p>
     <h2>Pendekatan Pengerjaan</h2>
@@ -239,6 +276,8 @@ for (const svc of data.services) {
       title: svc.title,
       description: svc.description,
       canonical,
+      ogImage: fullOgImage,
+      ogImageAlt: svc.ogImageAlt,
       jsonLd,
       rootInnerHtml
     })
@@ -290,6 +329,7 @@ generatedUrls.push({ loc: `${siteUrl}/artikel`, priority: '0.9', changefreq: 'we
 // /artikel/:slug
 for (const art of data.articles) {
   const canonical = `${siteUrl}${art.path}`
+  const fullOgImage = `${siteUrl}${art.ogImage || '/og-image-v2.jpg'}`
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -297,6 +337,7 @@ for (const art of data.articles) {
       headline: art.h1,
       description: art.description,
       url: canonical,
+      image: fullOgImage,
       datePublished: art.datePublished,
       dateModified: art.dateModified,
       author: personRef,
@@ -314,6 +355,11 @@ for (const art of data.articles) {
     }
   ]
 
+  const imageHtml =
+    art.ogImage && art.ogImage !== '/og-image-v2.jpg'
+      ? `<figure><img src="${escapeHtml(fullOgImage)}" alt="${escapeHtml(art.ogImageAlt)}" style="max-width:100%;height:auto;" /><figcaption>${escapeHtml(art.ogImageAlt)}</figcaption></figure>`
+      : ''
+
   const sectionsHtml = art.sections
     .map(
       (sec) =>
@@ -329,10 +375,13 @@ for (const art of data.articles) {
       title: art.title,
       description: art.description,
       canonical,
+      ogImage: fullOgImage,
+      ogImageAlt: art.ogImageAlt,
       jsonLd,
       rootInnerHtml: wrapStaticShell(`
         <h1>${escapeHtml(art.h1)}</h1>
         <p>${escapeHtml(art.intro)}</p>
+        ${imageHtml}
         ${sectionsHtml}
         <p>Proyek: <a href="${escapeHtml(art.projectUrl)}" style="color:#FDE047;">${escapeHtml(art.projectName)}</a></p>
       `)

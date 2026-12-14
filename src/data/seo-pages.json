@@ -5,7 +5,11 @@
     "fullName": "M. Reno Hidayat, S.Kom.",
     "email": "hidayatreno085@gmail.com",
     "whatsapp": "6282110878470",
-    "location": "Sumedang, Jawa Barat, Indonesia"
+    "location": "Sumedang, Jawa Barat, Indonesia",
+    "avatar": "/m-reno-hidayat.jpg",
+    "researchGateUrl": "https://www.researchgate.net/publication/393644925",
+    "githubUrl": "https://github.com/Renohidayat",
+    "linkedinUrl": "https://www.linkedin.com/in/renohidayat"
   },
   "services": [
     {
@@ -15,6 +19,8 @@
       "h1": "Pengembangan Website Instansi, Portal Akademik, dan CMS Laravel",
       "shortLabel": "Website Laravel & CMS",
       "description": "Pengembangan portal resmi, sistem informasi akademik, dan CMS kustom berbasis Laravel dan MySQL dengan RBAC, otomasi dokumen DOCX, serta lapisan keamanan web dasar.",
+      "ogImage": "/feb-mockup-1.jpg",
+      "ogImageAlt": "Mockup Portal Resmi dan CMS FEB UNSAP berbasis Laravel 12",
       "summary": "Cocok untuk kampus, fakultas, sekolah, organisasi, dan instansi yang butuh pengelolaan konten terstruktur, multi-role admin, dan layanan surat digital.",
       "problem": "Banyak portal instansi masih mengandalkan file tersebar, formulir manual, atau CMS bawaan yang sulit disesuaikan dengan struktur organisasi dan kebutuhan akreditasi.",
       "approach": "Saya merancang skema database relasional MySQL yang rapi, memisahkan peran admin dan superadmin lewat RBAC, serta membangun modul layanan sesuai alur kerja nyata di instansi.",
@@ -56,6 +62,8 @@
       "h1": "Pengembangan Aplikasi Mobile Flutter Android dan React PWA",
       "shortLabel": "Aplikasi Mobile Flutter",
       "description": "Pengembangan aplikasi mobile Android dengan Flutter dan Dart serta versi web PWA untuk iOS, terhubung ke backend Node.js, REST API, dan Firebase.",
+      "ogImage": "/sipena-mockup.jpg",
+      "ogImageAlt": "Mockup UI aplikasi mobile SIPENA berbasis Flutter",
       "summary": "Ditujukan untuk tim yang membutuhkan satu alur produk di Android, iOS lewat PWA, serta panel admin web untuk pemantauan data secara real-time.",
       "problem": "Membangun aplikasi terpisah untuk Android dan iOS dari awal sering memakan biaya dan waktu dua kali lipat, padahal sebagian kasus bisa ditangani dengan Flutter dan PWA.",
       "approach": "Aplikasi Android dibangun memakai Flutter dengan integrasi backend REST API atau Firebase, sementara pengguna iOS dan pengelola sistem dapat mengakses lewat React PWA dan dashboard admin web.",
@@ -98,6 +106,8 @@
       "h1": "Pembuatan Website Katalog UMKM dengan Order WhatsApp 1-Klik",
       "shortLabel": "Website Katalog UMKM",
       "description": "Pembuatan etalase web ringan dan cepat untuk UMKM kuliner maupun produk lokal, dilengkapi katalog produk, integrasi Google Maps, dan pemesanan WhatsApp 1-klik.",
+      "ogImage": "/dapoer-pohaci-mockup.jpg",
+      "ogImageAlt": "Mockup katalog web UMKM Dapoer Sari Pohaci",
       "summary": "Membantu pemilik usaha memiliki tautan katalog rapi yang mudah dibagikan di bio Instagram, TikTok, dan WhatsApp tanpa biaya server bulanan yang berat.",
       "problem": "Banyak UMKM mengirim foto menu satu per satu di chat dan tidak punya satu halaman jelas yang memuat daftar produk, harga, dan lokasi toko.",
       "approach": "Saya membuat web etalase mobile-first di hosting statis seperti Firebase Hosting agar cepat dibuka dari HP, dengan tombol pesan yang langsung mengisi format chat WhatsApp pemilik usaha.",
@@ -135,6 +145,8 @@
       "h1": "Integrasi API AI, Machine Learning, dan Aplikasi Web Full-Stack",
       "shortLabel": "Integrasi AI & API",
       "description": "Pengembangan aplikasi web berbasis integrasi LLM API (seperti DeepSeek), REST API FastAPI/Node.js, serta dashboard visualisasi hasil model machine learning.",
+      "ogImage": "/sentimen-ijazah-mockup.jpg",
+      "ogImageAlt": "Mockup aplikasi analisis sentimen YouTube berbasis FastAPI dan React",
       "summary": "Untuk produk yang membutuhkan pengolahan teks Bahasa Indonesia, klasifikasi sentimen, atau fitur asisten berbasis LLM yang terhubung ke antarmuka web.",
       "problem": "Model machine learning yang hanya berhenti di notebook atau prompt mentah tanpa API dan UI sulit dipakai langsung oleh pengguna akhir maupun tim pengambil keputusan.",
       "approach": "Saya membungkus alur pemrosesan data atau pemanggilan LLM ke dalam endpoint FastAPI atau Express yang terstruktur, lalu menghubungkannya ke frontend React atau Vite untuk visualisasi interaktif.",
@@ -171,12 +183,110 @@
       ]
     },
     {
+      "slug": "bot-whatsapp-otomasi",
+      "path": "/layanan/bot-whatsapp-otomasi",
+      "title": "Jasa Bot WhatsApp Bisnis & Otomasi API | M. Reno Hidayat",
+      "h1": "Pembuatan Bot WhatsApp Bisnis dan Otomasi Alur Kerja",
+      "shortLabel": "Bot WhatsApp & Otomasi",
+      "description": "Pengembangan bot WhatsApp bisnis berbasis menu terstruktur maupun terhubung AI/LLM dan REST API Node.js/FastAPI, dengan saran jalur WhatsApp Business API resmi.",
+      "ogImage": "/og-image-v2.jpg",
+      "ogImageAlt": "M. Reno Hidayat Full Stack Engineer - Bot WhatsApp dan Otomasi",
+      "summary": "Membantu usaha, organisasi, atau tim operasional mengotomatiskan balasan FAQ, format pemesanan, notifikasi sistem, hingga tanya jawab produk berbasis katalog.",
+      "problem": "Balasan berulang soal harga, jam buka, status pesanan, dan alur administrasi menyita waktu admin setiap hari dan membuat calon pelanggan menunggu lama di luar jam kerja.",
+      "approach": "Kebutuhan dipetakan dulu apakah cukup memakai alur menu aturan (lebih hemat dan cepat) atau perlu integrasi webhook AI/LLM serta database lewat Node.js atau FastAPI. Untuk penggunaan bisnis serius, saya merekomendasikan jalur WhatsApp Business API resmi agar nomor lebih aman.",
+      "deliverables": [
+        "Perancangan alur percakapan (menu FAQ, pengumpulan data order, atau tanya jawab berbasis katalog)",
+        "Backend webhook berbasis Node.js (Express) atau Python (FastAPI)",
+        "Integrasi database, spreadsheet, atau notifikasi ke sistem web yang sudah ada",
+        "Opsi integrasi LLM API (misalnya DeepSeek) dengan batasan jawaban yang jelas dan pengalihan ke admin manusia",
+        "Dokumentasi setup dan pengujian skenario pesan"
+      ],
+      "stack": ["Node.js", "Express", "FastAPI", "REST API", "LLM API", "Firebase", "WhatsApp Webhook"],
+      "caseStudies": [
+        {
+          "title": "Jelajah Nusantara AI (Integrasi DeepSeek AI)",
+          "url": "https://jelajah-nusantara-ai.vercel.app/",
+          "note": "Contoh arsitektur backend API Node.js/Express yang menghubungkan input pengguna ke LLM API secara terstruktur."
+        },
+        {
+          "title": "Dapoer Sari Pohaci (Alur Order WhatsApp)",
+          "url": "https://dapoer-saripohaci.web.app/",
+          "note": "Contoh alur paling ringan untuk UMKM tahap awal: katalog web dengan pesan WhatsApp terisi otomatis tanpa biaya bot bulanan."
+        }
+      ],
+      "relatedArticles": ["alur-bot-whatsapp-bisnis-dan-integrasi-api"],
+      "faq": [
+        {
+          "q": "Apakah bot WhatsApp berisiko membuat nomor terblokir?",
+          "a": "Bot tidak resmi yang memodifikasi WhatsApp Web memiliki risiko blokir lebih tinggi. Untuk operasional bisnis jangka panjang, saya menyarankan WhatsApp Business API resmi melalui provider yang didukung Meta."
+        },
+        {
+          "q": "Kapan bisnis sebaiknya memakai bot AI dibanding bot menu biasa?",
+          "a": "Jika pertanyaan pelanggan berpola tetap (lokasi, jam operasional, formulir order), bot menu biasa lebih stabil dan hemat biaya. Bot berbasis AI cocok bila variasi pertanyaan dan katalog produknya banyak."
+        },
+        {
+          "q": "Apakah bisa dihubungkan dengan pesan yang diteruskan ke admin manusia?",
+          "a": "Ya. Alur percakapan dapat dilengkapi kondisi handoff sehingga keluhan kompleks atau permintaan khusus langsung diarahkan ke admin."
+        }
+      ]
+    },
+    {
+      "slug": "jasa-seo-teknis-adsense",
+      "path": "/layanan/jasa-seo-teknis-adsense",
+      "title": "Jasa SEO Teknis, Off-Page & Kesiapan AdSense | M. Reno Hidayat",
+      "h1": "Jasa SEO Teknis, Off-Page SEO, dan Kesiapan Google AdSense",
+      "shortLabel": "SEO Teknis & AdSense",
+      "description": "Audit dan perbaikan SEO teknis (sitemap, robots.txt, JSON-LD, prerender SPA), strategi off-page SEO, pemantauan Google Search Console, serta persiapan monetisasi AdSense.",
+      "ogImage": "/og-image-v2.jpg",
+      "ogImageAlt": "M. Reno Hidayat - Layanan SEO Teknis, Off-Page SEO, dan Google AdSense",
+      "summary": "Menggabungkan pengalaman aktif sebagai SEO Specialist dengan kemampuan coding langsung, cocok untuk website bisnis, portofolio, maupun situs publisher yang mengejar trafik organik dan kesiapan AdSense.",
+      "problem": "Banyak website sudah punya konten tetapi sulit terindeks dengan benar karena struktur HTML, meta tag, sitemap, kecepatan muat, atau masalah SPA belum ditangani dari sisi teknis.",
+      "approach": "Perbaikan dimulai dari audit crawlability dan indeksasi di Google Search Console, perapian struktur URL, meta tag, JSON-LD, serta prerendering jika web berbasis React/Vite, lalu dilanjutkan strategi konten dan off-page SEO yang natural.",
+      "deliverables": [
+        "Audit SEO teknis: robots.txt, sitemap.xml, canonical, heading H1-H3, dan status HTTP",
+        "Implementasi structured data JSON-LD dan metadata Open Graph/Twitter per halaman",
+        "Setup dan pemantauan Google Search Console (coverage, kueri, dan request indexing)",
+        "Prerender statis dan optimasi bundle dasar untuk website React/Vite",
+        "Perencanaan off-page SEO (distribusi artikel, blog, Medium, Quora, Reddit) dan persiapan teknis menuju Google AdSense serta llms.txt"
+      ],
+      "stack": ["Google Search Console", "Technical SEO", "JSON-LD", "Off-Page SEO", "Google AdSense", "llms.txt"],
+      "caseStudies": [
+        {
+          "title": "renohidayat.my.id (Prerender, JSON-LD & GEO)",
+          "url": "https://renohidayat.my.id/",
+          "note": "Implementasi langsung pada situs portofolio React/Vite: prerender HTML statis per rute, code-splitting chunk utama dari 1.681 kB ke sekitar 940 kB, schema JSON-LD valid, sitemap otomatis, dan llms.txt."
+        },
+        {
+          "title": "Pengalaman SEO Specialist (PT SUPERMEDIA DIGITAL UTAMA)",
+          "url": "https://renohidayat.my.id/about",
+          "note": "Peran aktif (Okt 2026 - Saat ini, Kontrak, Remote) mengelola website, off-page SEO, Google Search Console, target publikasi harian, dan persiapan monetisasi Google AdSense."
+        }
+      ],
+      "relatedArticles": ["prerender-vite-spa-dan-llms-txt-seo"],
+      "faq": [
+        {
+          "q": "Apakah jasa SEO ini menjamin peringkat 1 di Google?",
+          "a": "Tidak ada pihak yang bisa menjamin peringkat 1 secara pasti karena hasil bergantung pada persaingan, otoritas domain, dan kualitas konten. Fokus pengerjaan saya adalah membereskan fondasi teknis, struktur konten, dan evaluasi data Google Search Console yang terukur."
+        },
+        {
+          "q": "Apakah membantu website yang berbasis React atau Vite agar mudah dirayapi?",
+          "a": "Ya. Karena aplikasi React/Vite standar mengirim HTML awal yang sama untuk semua rute, saya dapat menyiapkan skrip prerender statis per rute beserta canonical dan sitemap otomatis."
+        },
+        {
+          "q": "Apakah termasuk perbaikan teknis untuk persiapan Google AdSense?",
+          "a": "Ya. Pemeriksaan mencakup struktur navigasi, halaman wajib, kebersihan indeksasi di GSC, kestabilan tampilan mobile, dan struktur artikel agar layak diajukan ke review AdSense."
+        }
+      ]
+    },
+    {
       "slug": "jasa-website-sumedang",
       "path": "/layanan/jasa-website-sumedang",
       "title": "Jasa Website & Aplikasi Sumedang - Jawa Barat | M. Reno Hidayat",
       "h1": "Jasa Pembuatan Website dan Aplikasi di Sumedang dan Jawa Barat",
       "shortLabel": "Sumedang & Jawa Barat",
       "description": "Layanan pengembangan website, sistem informasi, aplikasi Flutter, dan SEO teknis dasar untuk instansi, kampus, serta UMKM di Sumedang dan Jawa Barat.",
+      "ogImage": "/cgmi-mockup.png",
+      "ogImageAlt": "Mockup aplikasi CGMI Assessment Kabupaten Sumedang",
       "summary": "Berbasis langsung di Sumedang dengan pengalaman proyek nyata di lingkungan kampus, pemerintah daerah, dan UMKM lokal, serta terbuka untuk kolaborasi remote di Jawa Barat maupun nasional.",
       "problem": "Instansi daerah dan pelaku usaha lokal sering kesulitan menemukan developer yang bisa diajak diskusi kebutuhan langsung, memahami alur administrasi lokal, dan tetap rapi secara teknis.",
       "approach": "Karena berdomisili di Sumedang, saya bisa berkoordinasi tatap muka untuk kebutuhan sekitar Sumedang atau rapat daring terjadwal untuk wilayah Bandung dan kota lain.",
@@ -227,6 +337,8 @@
       "title": "Otomatisasi Surat DOCX di Laravel 12 dengan PHPWord | M. Reno Hidayat",
       "h1": "Otomatisasi Surat Mahasiswa DOCX di Laravel 12 dengan PHPWord",
       "description": "Catatan teknis merancang layanan pengajuan surat digital dan pembuatan dokumen DOCX otomatis pada portal resmi FEB UNSAP dengan Laravel 12, MySQL, Google OAuth, dan RBAC.",
+      "ogImage": "/feb-mockup-1.jpg",
+      "ogImageAlt": "Tampilan portal resmi FEB UNSAP yang dibangun dengan Laravel 12 dan MySQL",
       "datePublished": "2026-11-28",
       "dateModified": "2026-12-14",
       "readingTime": "5 menit baca",
@@ -279,6 +391,8 @@
       "title": "Arsitektur Ujian Anti-Cheat Flutter & Firebase | M. Reno Hidayat",
       "h1": "Merancang Sistem Ujian Real-Time dan Anti-Cheat dengan Flutter, React PWA, dan Firebase",
       "description": "Pembahasan arsitektur multi-platform SIPENA (pre-deployment): klien Android Flutter, iOS React PWA, dashboard admin, heartbeat 10 detik, dan berita acara PDF otomatis.",
+      "ogImage": "/sipena-mockup.jpg",
+      "ogImageAlt": "Mockup antarmuka mobile aplikasi ujian digital SIPENA",
       "datePublished": "2026-12-01",
       "dateModified": "2026-12-14",
       "readingTime": "5 menit baca",
@@ -323,6 +437,8 @@
       "title": "Pipeline Sentimen YouTube SVM GridSearchCV & FastAPI | M. Reno Hidayat",
       "h1": "Pipeline Analisis Sentimen Komentar YouTube: PySastrawi, TF-IDF Bigram, dan SVM GridSearchCV",
       "description": "Ringkasan teknis skripsi dan aplikasi web full-stack analisis 2.561 komentar YouTube menggunakan NLP Bahasa Indonesia, SVM-RBF berbasis GridSearchCV, FastAPI, dan React.",
+      "ogImage": "/sentimen-ijazah-mockup.jpg",
+      "ogImageAlt": "Mockup dashboard web analisis sentimen komentar YouTube berbasis FastAPI dan React",
       "datePublished": "2026-12-07",
       "dateModified": "2026-12-14",
       "readingTime": "6 menit baca",
@@ -367,6 +483,8 @@
       "title": "Katalog UMKM WhatsApp 1-Klik di Firebase Hosting | M. Reno Hidayat",
       "h1": "Digitalisasi Katalog UMKM 12 SKU dengan Pemesanan WhatsApp 1-Klik di Firebase Hosting",
       "description": "Studi kasus pembuatan etalase web Dapoer Sari Pohaci saat KKN Tematik Desa Serang 2026: 12 SKU produk, order WhatsApp otomatis, Google Maps, dan serah terima ke pemilik usaha.",
+      "ogImage": "/dapoer-pohaci-mockup.jpg",
+      "ogImageAlt": "Mockup katalog produk UMKM Dapoer Sari Pohaci di Firebase Hosting",
       "datePublished": "2026-12-03",
       "dateModified": "2026-12-14",
       "readingTime": "4 menit baca",
@@ -394,6 +512,84 @@
           "heading": "Hosting Ringan dan Serah Terima Lapangan",
           "paragraphs": [
             "Etalase di-deploy ke Firebase Hosting agar cepat dibuka dan tidak membebani pemilik usaha dengan tagihan server bulanan. Setelah selesai, saya melakukan pendampingan langsung dan serah terima banner promosi ke pemilik usaha, yang turut terdokumentasi dalam 4 video Reels dengan total 2.628 views di akun arsip KKN."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "prerender-vite-spa-dan-llms-txt-seo",
+      "path": "/artikel/prerender-vite-spa-dan-llms-txt-seo",
+      "title": "Prerender Vite SPA & llms.txt untuk SEO Modern | M. Reno Hidayat",
+      "h1": "Prerender Vite SPA dan llms.txt untuk SEO serta Pencarian AI (GEO)",
+      "description": "Langkah praktis memperbaiki SEO React/Vite CSR di Firebase Hosting menggunakan skrip prerender statis per rute, code-splitting manualChunks, JSON-LD, dan llms.txt.",
+      "ogImage": "/og-image-v2.jpg",
+      "ogImageAlt": "Panduan prerender React Vite SPA dan llms.txt di renohidayat.my.id",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "readingTime": "5 menit baca",
+      "category": "Technical SEO",
+      "projectName": "Portofolio renohidayat.my.id",
+      "projectUrl": "https://renohidayat.my.id/",
+      "relatedService": "jasa-seo-teknis-adsense",
+      "intro": "Aplikasi React dan Vite murni (CSR) punya kelemahan klasik saat diindeks mesin pencari: semua rute mengembalikan file index.html awal yang identik sebelum JavaScript selesai dijalankan. Artikel ini mendokumentasikan cara sederhana yang saya terapkan langsung pada renohidayat.my.id tanpa migrasi framework.",
+      "sections": [
+        {
+          "heading": "Memisahkan Sumber Data dan Skrip Prerender",
+          "paragraphs": [
+            "Seluruh judul, deskripsi, struktur layanan, dan isi artikel disimpan dalam satu file JSON (src/data/seo-pages.json). File yang sama dibaca oleh React saat runtime dan oleh skrip Node.js (scripts/prerender.mjs) setelah perintah vite build selesai.",
+            "Skrip tersebut menulis file dist/<rute>/index.html untuk setiap halaman dengan tag title, meta description, canonical, og:image, JSON-LD spesifik, dan konten HTML semantik di dalam div#root. Di Firebase Hosting, file HTML statis per folder itu otomatis dilayani lebih dulu daripada aturan rewrite SPA."
+          ]
+        },
+        {
+          "heading": "Memecah Bundle JS dengan manualChunks",
+          "paragraphs": [
+            "Sebelumnya, seluruh dependensi React, Framer Motion, GSAP, dan Lottie terkumpul dalam satu file JS sebesar 1.681,33 kB (472,77 kB gzip). Setelah menambahkan pengaturan manualChunks di vite.config.ts, chunk utama turun menjadi 940,48 kB (265,18 kB gzip) sementara vendor animasi dan React dimuat terpisah."
+          ],
+          "codeLabel": "Konfigurasi manualChunks di vite.config.ts",
+          "code": "build: {\n  rollupOptions: {\n    output: {\n      manualChunks: {\n        'motion-vendor': ['framer-motion', 'gsap', 'animejs'],\n        'lottie-vendor': ['react-lottie', 'lottie-web'],\n        'react-vendor': ['react', 'react-dom', 'react-router-dom']\n      }\n    }\n  }\n}"
+        },
+        {
+          "heading": "Sitemap Otomatis dan llms.txt untuk Pencarian AI",
+          "paragraphs": [
+            "Selain menjaga satu sitemap.xml yang valid dan robots.txt yang bersih, situs ini menyediakan llms.txt dan llms-full.txt berisi ringkasan profil, proyek, pengalaman kerja, serta tautan halaman penting. Format teks ringkas ini memudahkan crawler AI memahami konteks situs tanpa harus memproses banyak skrip."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alur-bot-whatsapp-bisnis-dan-integrasi-api",
+      "path": "/artikel/alur-bot-whatsapp-bisnis-dan-integrasi-api",
+      "title": "Arsitektur Bot WhatsApp Bisnis: Menu vs AI Agent | M. Reno Hidayat",
+      "h1": "Memilih Arsitektur Bot WhatsApp Bisnis: Menu Aturan vs AI Agent dan API Resmi",
+      "description": "Panduan teknis praktis menentukan kapan cukup pakai tautan order WhatsApp, bot menu berbasis webhook, atau chatbot AI terhubung API resmi Meta agar aman dari blokir.",
+      "ogImage": "/og-image-v2.jpg",
+      "ogImageAlt": "Panduan arsitektur bot WhatsApp bisnis berbasis Node.js dan AI API",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "readingTime": "4 menit baca",
+      "category": "Automation & Backend",
+      "projectName": "Bot WhatsApp & Integrasi API",
+      "projectUrl": "https://renohidayat.my.id/layanan/bot-whatsapp-otomasi",
+      "relatedService": "bot-whatsapp-otomasi",
+      "intro": "Tidak semua bisnis butuh chatbot AI yang rumit di hari pertama. Dari pengalaman mengerjakan katalog UMKM hingga proyek bot WhatsApp dan integrasi LLM API untuk klien, pemilihan arsitektur sebaiknya mengikuti volume chat dan risiko nomor bisnis.",
+      "sections": [
+        {
+          "heading": "Tiga Tingkat Kebutuhan Otomasi WhatsApp",
+          "paragraphs": [
+            "Tingkat paling ringan adalah halaman katalog dengan tautan wa.me yang mengisi format pesan otomatis, seperti yang saya terapkan pada Dapoer Sari Pohaci. Biayanya hampir nol dan cocok ketika jumlah chat harian masih mudah ditangani admin.",
+            "Tingkat menengah adalah bot menu berbasis aturan (webhook Node.js/Express atau FastAPI) untuk menjawab FAQ tetap, mengambil data pemesanan, atau mengirim notifikasi status. Tingkat lanjut baru memerlukan integrasi LLM API agar bot bisa membaca bahasa sehari-hari dan merujuk pada daftar produk."
+          ]
+        },
+        {
+          "heading": "WhatsApp Business API Resmi vs Library Tidak Resmi",
+          "paragraphs": [
+            "Untuk proyek uji coba pribadi, library tidak resmi memang cepat dijalankan. Namun untuk nomor bisnis aktif yang menyimpan kontak pelanggan, penggunaan WhatsApp Business API resmi melalui provider yang didukung Meta jauh lebih aman dari risiko pemblokiran nomor."
+          ]
+        },
+        {
+          "heading": "Pentingnya Human Handoff",
+          "paragraphs": [
+            "Sebagus apa pun alur otomatis atau prompt AI, tetap sediakan jalur keluar menuju admin manusia ketika pelanggan menyampaikan komplain, negosiasi khusus, atau pertanyaan di luar katalog. Mencatat percakapan penting ke database juga membantu evaluasi layanan ke depan."
           ]
         }
       ]

@@ -1,6 +1,8 @@
 import React from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowUpRight, FiMail } from 'react-icons/fi'
+import withTransition, { PageProps } from 'components/common/with-transition'
+import useMenuChange from 'hooks/use-menu-change'
 import { articles, getServiceBySlug, seoAuthor, services } from 'data/seo-pages'
 
 function EditorialFooter() {
@@ -32,9 +34,14 @@ function EditorialFooter() {
   )
 }
 
-export function ServicesHub() {
+export function ServicesHub({ asPreview }: PageProps) {
+  const scopeComponentWhenMenuChange = useMenuChange({ asPreview })
+
   return (
-    <main className="min-h-screen w-full bg-primary pt-28 font-poppins text-secondary">
+    <main
+      ref={scopeComponentWhenMenuChange}
+      className="min-h-screen w-full max-w-full overflow-x-hidden bg-primary pt-28 font-poppins text-secondary"
+    >
       <div className="CONTAINER max-w-5xl pb-20">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-secondary/70">
           <Link to="/" className="hover:text-yellow-300">
@@ -46,12 +53,12 @@ export function ServicesHub() {
 
         <header className="border-b border-white/10 pb-10">
           <h1 className="m-0 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">
-            Layanan Pengembangan Web, Flutter, dan Integrasi AI
+            Layanan Pengembangan Web, Flutter, Bot WA, AI, dan SEO
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-secondary/85 sm:text-lg">
-            Setiap layanan disusun berdasarkan jenis proyek yang sudah pernah saya bangun dan rilis.
-            Untuk wilayah Sumedang diskusi dapat dilakukan tatap muka, sedangkan untuk Bandung dan
-            kota lain berjalan secara remote terjadwal.
+            Setiap layanan disusun berdasarkan jenis proyek dan pengalaman kerja nyata. Untuk wilayah
+            Sumedang diskusi dapat dilakukan tatap muka, sedangkan untuk Bandung dan kota lain
+            berjalan secara remote terjadwal.
           </p>
         </header>
 
@@ -117,13 +124,17 @@ export function ServicesHub() {
   )
 }
 
-export function ServiceDetail() {
+export function ServiceDetail({ asPreview }: PageProps) {
+  const scopeComponentWhenMenuChange = useMenuChange({ asPreview })
   const { slug } = useParams<{ slug: string }>()
   const service = getServiceBySlug(slug)
 
   if (!service) {
     return (
-      <main className="min-h-screen w-full bg-primary pt-32 font-poppins text-secondary">
+      <main
+        ref={scopeComponentWhenMenuChange}
+        className="min-h-screen w-full max-w-full overflow-x-hidden bg-primary pt-32 font-poppins text-secondary"
+      >
         <div className="CONTAINER max-w-3xl pb-24">
           <h1 className="font-display text-3xl text-white">Halaman layanan tidak ditemukan</h1>
           <p className="mt-3 text-secondary/80">
@@ -145,9 +156,13 @@ export function ServiceDetail() {
   const relatedArticleItems = articles.filter((a) => service.relatedArticles.includes(a.slug))
   const otherServices = services.filter((s) => s.slug !== service.slug)
   const waText = encodeURIComponent(`Halo Reno, saya ingin diskusi mengenai ${service.shortLabel}.`)
+  const hasProjectPreview = service.ogImage && service.ogImage !== '/og-image-v2.jpg'
 
   return (
-    <main className="min-h-screen w-full bg-primary pt-28 font-poppins text-secondary">
+    <main
+      ref={scopeComponentWhenMenuChange}
+      className="min-h-screen w-full max-w-full overflow-x-hidden bg-primary pt-28 font-poppins text-secondary"
+    >
       <div className="CONTAINER max-w-4xl pb-20">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-secondary/70">
           <Link to="/" className="hover:text-yellow-300">
@@ -172,6 +187,20 @@ export function ServiceDetail() {
             Domisili: {seoAuthor.location} (tatap muka untuk Sumedang, remote untuk luar kota)
           </p>
         </header>
+
+        {hasProjectPreview && (
+          <figure className="mt-8 border border-white/10 bg-[#121212] p-2">
+            <img
+              src={service.ogImage}
+              alt={service.ogImageAlt}
+              loading="lazy"
+              className="max-h-[420px] w-full object-contain"
+            />
+            <figcaption className="px-2 pt-2 text-xs text-secondary/65">
+              {service.ogImageAlt}
+            </figcaption>
+          </figure>
+        )}
 
         <section className="grid grid-cols-1 gap-8 border-b border-white/10 py-10 md:grid-cols-2">
           <div>
@@ -208,7 +237,7 @@ export function ServiceDetail() {
         </section>
 
         <section className="border-b border-white/10 py-10">
-          <h2 className="m-0 text-xl font-semibold text-white">Bukti Proyek Terkait</h2>
+          <h2 className="m-0 text-xl font-semibold text-white">Bukti Proyek &amp; Pengalaman Terkait</h2>
           <div className="mt-5 flex flex-col gap-6">
             {service.caseStudies.map((cs) => (
               <div key={cs.url} className="border-l-2 border-yellow-300/70 pl-4">
@@ -303,4 +332,6 @@ export function ServiceDetail() {
   )
 }
 
+export const ServicesHubTransition = React.memo(withTransition(ServicesHub))
+export const ServiceDetailTransition = React.memo(withTransition(ServiceDetail))
 export default ServicesHub

@@ -10,15 +10,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { easeDefault, routes } from 'lib/utils'
 import { getPageMetaByPath } from 'data/seo-pages'
 import { AboutTransition } from 'pages/about'
+import { ArticleDetailTransition, ArticlesHubTransition } from 'pages/articles'
 import { HomeTransition } from 'pages/home'
+import { ServiceDetailTransition, ServicesHubTransition } from 'pages/services'
 import { SummaryTransition } from 'pages/summary'
-import React, { Suspense, lazy, useContext, useEffect, useRef } from 'react'
+import React, { useContext, useEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-
-const ServicesHub = lazy(() => import('pages/services').then((m) => ({ default: m.ServicesHub })))
-const ServiceDetail = lazy(() => import('pages/services').then((m) => ({ default: m.ServiceDetail })))
-const ArticlesHub = lazy(() => import('pages/articles').then((m) => ({ default: m.ArticlesHub })))
-const ArticleDetail = lazy(() => import('pages/articles').then((m) => ({ default: m.ArticleDetail })))
 
 const Page = () => {
   const location = useLocation()
@@ -45,12 +42,14 @@ const Page = () => {
     let description =
       'Portofolio resmi M. Reno Hidayat, S.Kom. — Full Stack Engineer & Lulusan Informatika Universitas Sebelas April. Mengembangkan aplikasi web, mobile (Flutter), sistem backend, dan AI.'
     let canonical = 'https://renohidayat.my.id/'
+    let ogImage = 'https://renohidayat.my.id/og-image-v2.jpg?v=4'
 
     const seoPageMeta = getPageMetaByPath(location.pathname)
     if (seoPageMeta) {
       title = seoPageMeta.title
       description = seoPageMeta.description
       canonical = seoPageMeta.canonical
+      ogImage = seoPageMeta.ogImage
     } else if (location.pathname === routes.about) {
       title = 'About — M. Reno Hidayat | Full Stack Engineer'
       description =
@@ -74,8 +73,11 @@ const Page = () => {
     setMetaContent('meta[property="og:title"]', title)
     setMetaContent('meta[property="og:description"]', description)
     setMetaContent('meta[property="og:url"]', canonical)
+    setMetaContent('meta[property="og:image"]', ogImage)
+    setMetaContent('meta[property="og:image:secure_url"]', ogImage)
     setMetaContent('meta[name="twitter:title"]', title)
     setMetaContent('meta[name="twitter:description"]', description)
+    setMetaContent('meta[name="twitter:image"]', ogImage)
 
     const canonicalLink = document.querySelector('link[rel="canonical"]')
     if (canonicalLink) canonicalLink.setAttribute('href', canonical)
@@ -108,17 +110,15 @@ const Page = () => {
         <AnimatePresence mode="wait">
           <React.Fragment key={location.pathname}>
             <TopNav />
-            <Suspense fallback={<div className="min-h-screen w-screen bg-primary" />}>
-              <Routes location={location} key={location.pathname}>
-                <Route index element={<HomeTransition />} />
-                <Route path={routes.about} element={<AboutTransition />} />
-                <Route path={routes.summary} element={<SummaryTransition />} />
-                <Route path={routes.services} element={<ServicesHub />} />
-                <Route path={`${routes.services}/:slug`} element={<ServiceDetail />} />
-                <Route path={routes.articles} element={<ArticlesHub />} />
-                <Route path={`${routes.articles}/:slug`} element={<ArticleDetail />} />
-              </Routes>
-            </Suspense>
+            <Routes location={location} key={location.pathname}>
+              <Route index element={<HomeTransition />} />
+              <Route path={routes.about} element={<AboutTransition />} />
+              <Route path={routes.summary} element={<SummaryTransition />} />
+              <Route path={routes.services} element={<ServicesHubTransition />} />
+              <Route path={`${routes.services}/:slug`} element={<ServiceDetailTransition />} />
+              <Route path={routes.articles} element={<ArticlesHubTransition />} />
+              <Route path={`${routes.articles}/:slug`} element={<ArticleDetailTransition />} />
+            </Routes>
           </React.Fragment>
         </AnimatePresence>
       )}

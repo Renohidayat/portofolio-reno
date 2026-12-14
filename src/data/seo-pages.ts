@@ -18,6 +18,8 @@ export type ServicePage = {
   h1: string
   shortLabel: string
   description: string
+  ogImage: string
+  ogImageAlt: string
   summary: string
   problem: string
   approach: string
@@ -41,6 +43,8 @@ export type ArticlePage = {
   title: string
   h1: string
   description: string
+  ogImage: string
+  ogImageAlt: string
   datePublished: string
   dateModified: string
   readingTime: string
@@ -50,6 +54,13 @@ export type ArticlePage = {
   relatedService: string
   intro: string
   sections: ArticleSection[]
+}
+
+export type PageMeta = {
+  title: string
+  description: string
+  canonical: string
+  ogImage: string
 }
 
 export const seoSiteMeta = rawData.siteUrl
@@ -65,15 +76,16 @@ export function getArticleBySlug(slug?: string): ArticlePage | undefined {
   return articles.find((item) => item.slug === slug)
 }
 
-export function getPageMetaByPath(pathname: string): { title: string; description: string; canonical: string } | null {
+export function getPageMetaByPath(pathname: string): PageMeta | null {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
 
   if (normalized === '/layanan') {
     return {
-      title: 'Layanan Pengembangan Web, Flutter & AI | M. Reno Hidayat',
+      title: 'Layanan Pengembangan Web, Flutter, Bot WA, AI & SEO | M. Reno Hidayat',
       description:
-        'Layanan pengembangan website Laravel, aplikasi mobile Flutter, etalase UMKM WhatsApp, integrasi API AI, serta jasa website lokal Sumedang dan Jawa Barat.',
-      canonical: `${seoSiteMeta}/layanan`
+        'Layanan pengembangan website Laravel, aplikasi mobile Flutter, etalase UMKM WhatsApp, bot WhatsApp, integrasi AI, SEO teknis/AdSense, serta jasa website lokal Sumedang.',
+      canonical: `${seoSiteMeta}/layanan`,
+      ogImage: `${seoSiteMeta}/og-image-v2.jpg`
     }
   }
 
@@ -81,8 +93,9 @@ export function getPageMetaByPath(pathname: string): { title: string; descriptio
     return {
       title: 'Artikel & Studi Kasus Teknis | M. Reno Hidayat',
       description:
-        'Catatan teknis dan studi kasus proyek nyata: otomasi DOCX Laravel PHPWord, ujian real-time Flutter Firebase, pipeline SVM GridSearchCV FastAPI, dan katalog UMKM.',
-      canonical: `${seoSiteMeta}/artikel`
+        'Catatan teknis dan studi kasus nyata: otomasi DOCX Laravel PHPWord, ujian real-time Flutter Firebase, pipeline SVM GridSearchCV, katalog UMKM, prerender Vite SEO, dan bot WhatsApp.',
+      canonical: `${seoSiteMeta}/artikel`,
+      ogImage: `${seoSiteMeta}/og-image-v2.jpg`
     }
   }
 
@@ -93,7 +106,8 @@ export function getPageMetaByPath(pathname: string): { title: string; descriptio
       return {
         title: svc.title,
         description: svc.description,
-        canonical: `${seoSiteMeta}${svc.path}`
+        canonical: `${seoSiteMeta}${svc.path}`,
+        ogImage: `${seoSiteMeta}${svc.ogImage}`
       }
     }
   }
@@ -105,7 +119,8 @@ export function getPageMetaByPath(pathname: string): { title: string; descriptio
       return {
         title: art.title,
         description: art.description,
-        canonical: `${seoSiteMeta}${art.path}`
+        canonical: `${seoSiteMeta}${art.path}`,
+        ogImage: `${seoSiteMeta}${art.ogImage}`
       }
     }
   }

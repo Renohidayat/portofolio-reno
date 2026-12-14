@@ -15,22 +15,26 @@ const withTransition = (Component: React.ComponentType<PageProps>) => {
       <ReactLenis root options={state?.lenisOptions}>
         <Component {...props} />
         <motion.div
-          className="slide-out z-[90] flex items-center justify-center bg-white"
+          className="slide-out pointer-events-none z-[90] flex items-center justify-center bg-white"
           initial={{ top: '0%' }}
           animate={{ top: '-150%' }}
           exit={{ top: '-100%' }}
           transition={{ duration: 1, ease: easeDefault }}
         >
-          <h1 className="font-display text-3xl text-primary md:text-6xl">M. Reno Hidayat</h1>
+          <p aria-hidden="true" className="m-0 font-display text-3xl text-primary md:text-6xl">
+            M. Reno Hidayat
+          </p>
         </motion.div>
         <motion.div
-          className="slide-in z-[89] flex  items-center justify-center bg-white"
+          className="slide-in pointer-events-none z-[89] flex items-center justify-center bg-white"
           initial={{ top: '100%' }}
           animate={{ top: '150%' }}
           exit={{ top: '0%' }}
           transition={{ duration: 1, ease: easeDefault }}
         >
-          <h1 className="font-display text-3xl text-primary md:text-6xl">M. Reno Hidayat</h1>
+          <p aria-hidden="true" className="m-0 font-display text-3xl text-primary md:text-6xl">
+            M. Reno Hidayat
+          </p>
         </motion.div>
       </ReactLenis>
     )
