@@ -43,7 +43,7 @@ const Page = () => {
     if (location.pathname === routes.about) {
       title = 'About — M. Reno Hidayat | Full Stack Engineer'
       description =
-        'Tentang M. Reno Hidayat, S.Kom. — Latar belakang pendidikan Informatika di Universitas Sebelas April, pengalaman profesional, riset ilmiah, dan sertifikasi.'
+        'Tentang M. Reno Hidayat, S.Kom. — Latar belakang Informatika Universitas Sebelas April, pengalaman kerja di PT SUPERMEDIA DIGITAL UTAMA (SEO Specialist), proyek klien, dan publikasi ilmiah.'
       canonical = 'https://renohidayat.my.id/about'
     } else if (location.pathname === routes.summary) {
       title = 'Summary & Certificates — M. Reno Hidayat | S.Kom.'
@@ -54,14 +54,17 @@ const Page = () => {
 
     document.title = title
 
-    const metaDescription = document.querySelector('meta[name="description"]')
-    if (metaDescription) metaDescription.setAttribute('content', description)
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector(selector)
+      if (el) el.setAttribute('content', content)
+    }
 
-    const ogTitle = document.querySelector('meta[property="og:title"]')
-    if (ogTitle) ogTitle.setAttribute('content', title)
-
-    const ogUrl = document.querySelector('meta[property="og:url"]')
-    if (ogUrl) ogUrl.setAttribute('content', canonical)
+    setMetaContent('meta[name="description"]', description)
+    setMetaContent('meta[property="og:title"]', title)
+    setMetaContent('meta[property="og:description"]', description)
+    setMetaContent('meta[property="og:url"]', canonical)
+    setMetaContent('meta[name="twitter:title"]', title)
+    setMetaContent('meta[name="twitter:description"]', description)
 
     const canonicalLink = document.querySelector('link[rel="canonical"]')
     if (canonicalLink) canonicalLink.setAttribute('href', canonical)

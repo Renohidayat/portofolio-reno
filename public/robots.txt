@@ -1,6 +1,6 @@
 # ===========================================
 # renohidayat.my.id — Robots.txt
-# Last updated: 2026-11-20
+# Last updated: 2026-12-14
 # ===========================================
 
 # Default: Allow all crawlers
@@ -69,4 +69,3 @@ Allow: /
 
 # --- Sitemap & LLM Files ---
 Sitemap: https://renohidayat.my.id/sitemap.xml
-Sitemap: https://renohidayat.my.id/sitemap_index.xml
