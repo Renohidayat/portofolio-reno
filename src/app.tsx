@@ -30,11 +30,9 @@ const Page = () => {
     }, 500)
   }
 
-  useEffect(() => {
-    setTimeout(() => {
-      window.scrollTo(0, 0)
-    }, 1000)
-  }, [location.pathname])
+  const handleExitComplete = () => {
+    window.scrollTo(0, 0)
+  }
 
   // Dynamic Page-Level SEO (Title, Description, Canonical URL, OG Title)
   useEffect(() => {
@@ -107,20 +105,22 @@ const Page = () => {
         )}
       </AnimatePresence>
       {!state?.isSplashShow && (
-        <AnimatePresence mode="wait">
-          <React.Fragment key={location.pathname}>
-            <TopNav />
-            <Routes location={location} key={location.pathname}>
-              <Route index element={<HomeTransition />} />
-              <Route path={routes.about} element={<AboutTransition />} />
-              <Route path={routes.summary} element={<SummaryTransition />} />
-              <Route path={routes.services} element={<ServicesHubTransition />} />
-              <Route path={`${routes.services}/:slug`} element={<ServiceDetailTransition />} />
-              <Route path={routes.articles} element={<ArticlesHubTransition />} />
-              <Route path={`${routes.articles}/:slug`} element={<ArticleDetailTransition />} />
-            </Routes>
-          </React.Fragment>
-        </AnimatePresence>
+        <>
+          <TopNav />
+          <AnimatePresence mode="wait" initial={false} onExitComplete={handleExitComplete}>
+            <motion.div key={location.pathname} className="min-h-screen w-full">
+              <Routes location={location}>
+                <Route index element={<HomeTransition />} />
+                <Route path={routes.about} element={<AboutTransition />} />
+                <Route path={routes.summary} element={<SummaryTransition />} />
+                <Route path={routes.services} element={<ServicesHubTransition />} />
+                <Route path={`${routes.services}/:slug`} element={<ServiceDetailTransition />} />
+                <Route path={routes.articles} element={<ArticlesHubTransition />} />
+                <Route path={`${routes.articles}/:slug`} element={<ArticleDetailTransition />} />
+              </Routes>
+            </motion.div>
+          </AnimatePresence>
+        </>
       )}
     </>
   )

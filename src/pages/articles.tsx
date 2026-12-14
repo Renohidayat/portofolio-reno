@@ -3,34 +3,31 @@ import { Link, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi'
 import withTransition, { PageProps } from 'components/common/with-transition'
 import useMenuChange from 'hooks/use-menu-change'
+import Footer from 'module/footer'
+import { routes } from 'lib/utils'
 import { articles, getArticleBySlug, getServiceBySlug, seoAuthor } from 'data/seo-pages'
 
-function ArticleFooter() {
+function SubNavStrip() {
   return (
-    <footer className="border-t border-white/10 bg-primary py-10 font-poppins text-sm text-secondary/80">
-      <div className="CONTAINER flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link to="/" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Beranda
-          </Link>
-          <Link to="/about" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Tentang
-          </Link>
-          <Link to="/summary" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Ringkasan
-          </Link>
-          <Link to="/layanan" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Layanan
-          </Link>
-          <Link to="/artikel" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Artikel
-          </Link>
-        </div>
-        <p className="m-0 text-xs text-secondary/60">
-          &copy; {new Date().getFullYear()} {seoAuthor.name}
-        </p>
+    <nav aria-label="Navigasi cepat" className="border-t border-white/10 bg-primary py-8 font-poppins text-sm text-secondary/80">
+      <div className="CONTAINER flex flex-wrap gap-x-6 gap-y-2">
+        <Link to="/" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Beranda
+        </Link>
+        <Link to="/about" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Tentang
+        </Link>
+        <Link to="/summary" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Ringkasan
+        </Link>
+        <Link to="/layanan" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Layanan
+        </Link>
+        <Link to="/artikel" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Artikel
+        </Link>
       </div>
-    </footer>
+    </nav>
   )
 }
 
@@ -51,7 +48,7 @@ export function ArticlesHub({ asPreview }: PageProps) {
           <span className="text-secondary">Artikel</span>
         </nav>
 
-        <header className="border-b border-white/10 pb-10">
+        <header className="MENU-CHANGE-Y-100 border-b border-white/10 pb-10">
           <h1 className="m-0 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">
             Artikel dan Studi Kasus Teknis
           </h1>
@@ -91,7 +88,8 @@ export function ArticlesHub({ asPreview }: PageProps) {
           ))}
         </section>
       </div>
-      <ArticleFooter />
+      <SubNavStrip />
+      <Footer linkTitle="LAYANAN" linkTo={routes.services} title="Butuh bantuan?" />
     </main>
   )
 }
@@ -120,7 +118,8 @@ export function ArticleDetail({ asPreview }: PageProps) {
             Kembali ke Artikel
           </Link>
         </div>
-        <ArticleFooter />
+        <SubNavStrip />
+        <Footer linkTitle="ARTIKEL" linkTo={routes.articles} title="Kembali ke?" />
       </main>
     )
   }
@@ -147,7 +146,7 @@ export function ArticleDetail({ asPreview }: PageProps) {
           <span className="text-secondary">{article.category}</span>
         </nav>
 
-        <header className="border-b border-white/10 pb-8">
+        <header className="MENU-CHANGE-Y-100 border-b border-white/10 pb-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary/70">
             <span className="font-medium text-yellow-300">{article.category}</span>
             <span>Dipublikasikan {article.datePublished}</span>
@@ -285,7 +284,12 @@ export function ArticleDetail({ asPreview }: PageProps) {
           </ul>
         </nav>
       </article>
-      <ArticleFooter />
+      <SubNavStrip />
+      <Footer
+        linkTitle={relatedService ? 'LAYANAN' : 'ARTIKEL'}
+        linkTo={relatedService ? relatedService.path : routes.articles}
+        title={relatedService ? 'Mau bangun serupa?' : 'Lihat artikel lain?'}
+      />
     </main>
   )
 }

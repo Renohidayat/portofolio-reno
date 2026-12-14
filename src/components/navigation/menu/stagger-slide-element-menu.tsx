@@ -10,7 +10,7 @@ interface StaggerSlideElementMenuProps extends StaggerElementProps {
 export default function StaggerSlideElementMenu({ startDelay = 0, ...props }: StaggerSlideElementMenuProps) {
   const ref = useRef(null)
   const [scope, animate] = useAnimate()
-  const isInView = useInView(ref, { amount: 'all' })
+  const isInView = useInView(ref, { amount: 'some', once: true })
 
   useEffect(() => {
     if (isInView) {

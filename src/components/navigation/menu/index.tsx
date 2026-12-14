@@ -35,12 +35,12 @@ export default function Menu() {
           initial={{ y: '-100vh' }}
           animate={{ y: 0 }}
           exit={{ y: '100vh' }}
-          transition={{ duration: 1, ease: easeDefault }}
-          className="fixed left-0 top-0 z-[90] h-screen w-screen bg-white p-4 md:p-10 lg:p-14"
+          transition={{ duration: 0.9, ease: easeDefault }}
+          className="fixed left-0 top-0 z-[95] flex h-screen w-screen flex-col overflow-hidden bg-white p-4 md:p-10 lg:p-14"
         >
           <MenuClose />
-          <p className={`font-spartan ${BLUR_HOVER_LINK} mb-4 md:m-0`}>{t('menu_read_more')}</p>
-          <div className="flex h-full w-full flex-col justify-between ">
+          <p className={`font-spartan ${BLUR_HOVER_LINK} mb-4 shrink-0 md:mb-6`}>{t('menu_read_more')}</p>
+          <div className="flex min-h-0 flex-1 flex-col justify-between">
             <MenuNavigation />
             <MenuFooter />
           </div>

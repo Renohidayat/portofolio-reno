@@ -3,34 +3,31 @@ import { Link, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowUpRight, FiMail } from 'react-icons/fi'
 import withTransition, { PageProps } from 'components/common/with-transition'
 import useMenuChange from 'hooks/use-menu-change'
+import Footer from 'module/footer'
+import { routes } from 'lib/utils'
 import { articles, getServiceBySlug, seoAuthor, services } from 'data/seo-pages'
 
-function EditorialFooter() {
+function SubNavStrip() {
   return (
-    <footer className="border-t border-white/10 bg-primary py-10 font-poppins text-sm text-secondary/80">
-      <div className="CONTAINER flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link to="/" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Beranda
-          </Link>
-          <Link to="/about" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Tentang
-          </Link>
-          <Link to="/summary" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Ringkasan
-          </Link>
-          <Link to="/layanan" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Layanan
-          </Link>
-          <Link to="/artikel" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-            Artikel
-          </Link>
-        </div>
-        <p className="m-0 text-xs text-secondary/60">
-          &copy; {new Date().getFullYear()} {seoAuthor.name}
-        </p>
+    <nav aria-label="Navigasi cepat" className="border-t border-white/10 bg-primary py-8 font-poppins text-sm text-secondary/80">
+      <div className="CONTAINER flex flex-wrap gap-x-6 gap-y-2">
+        <Link to="/" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Beranda
+        </Link>
+        <Link to="/about" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Tentang
+        </Link>
+        <Link to="/summary" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Ringkasan
+        </Link>
+        <Link to="/layanan" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Layanan
+        </Link>
+        <Link to="/artikel" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+          Artikel
+        </Link>
       </div>
-    </footer>
+    </nav>
   )
 }
 
@@ -51,7 +48,7 @@ export function ServicesHub({ asPreview }: PageProps) {
           <span className="text-secondary">Layanan</span>
         </nav>
 
-        <header className="border-b border-white/10 pb-10">
+        <header className="MENU-CHANGE-Y-100 border-b border-white/10 pb-10">
           <h1 className="m-0 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">
             Layanan Pengembangan Web, Flutter, Bot WA, AI, dan SEO
           </h1>
@@ -119,7 +116,8 @@ export function ServicesHub({ asPreview }: PageProps) {
           </div>
         </section>
       </div>
-      <EditorialFooter />
+      <SubNavStrip />
+      <Footer linkTitle="ARTIKEL" linkTo={routes.articles} title="Baca studi kasus?" />
     </main>
   )
 }
@@ -148,7 +146,8 @@ export function ServiceDetail({ asPreview }: PageProps) {
             Kembali ke Layanan
           </Link>
         </div>
-        <EditorialFooter />
+        <SubNavStrip />
+        <Footer linkTitle="LAYANAN" linkTo={routes.services} title="Kembali ke?" />
       </main>
     )
   }
@@ -176,7 +175,7 @@ export function ServiceDetail({ asPreview }: PageProps) {
           <span className="text-secondary">{service.shortLabel}</span>
         </nav>
 
-        <header className="border-b border-white/10 pb-9">
+        <header className="MENU-CHANGE-Y-100 border-b border-white/10 pb-9">
           <h1 className="m-0 font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">
             {service.h1}
           </h1>
@@ -327,7 +326,12 @@ export function ServiceDetail({ asPreview }: PageProps) {
           </div>
         </nav>
       </div>
-      <EditorialFooter />
+      <SubNavStrip />
+      <Footer
+        linkTitle={relatedArticleItems.length > 0 ? 'ARTIKEL' : 'LAYANAN'}
+        linkTo={relatedArticleItems.length > 0 ? relatedArticleItems[0].path : routes.services}
+        title={relatedArticleItems.length > 0 ? 'Lihat studi kasus?' : 'Lihat layanan lain?'}
+      />
     </main>
   )
 }

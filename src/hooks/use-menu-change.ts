@@ -30,8 +30,8 @@ const useMenuChange = ({ asPreview }: { asPreview?: boolean }) => {
   const [scopeComponentWhenMenuChange, animateComponentWhenMenuChange] = useAnimate()
 
   React.useEffect(() => {
-    if (asPreview) return
-    if (state?.menuShow) {
+    if (asPreview || typeof state?.menuShow === 'undefined') return
+    if (state.menuShow) {
       animateComponentWhenMenuChange(animateMenuChange as any)
       return
     }

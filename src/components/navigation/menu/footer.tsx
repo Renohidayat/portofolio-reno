@@ -7,21 +7,32 @@ import { GrGithub, GrInstagram, GrLinkedin } from 'react-icons/gr'
 import { MdEmail } from 'react-icons/md'
 import { StateContext } from 'context/state'
 import { useContext } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BLUR_HOVER_LINK } from '.'
 import StaggerSlideElementMenu from './stagger-slide-element-menu'
 
 export default function MenuFooter() {
   const { setState } = useContext(StateContext)
+  const location = useLocation()
+  const navigate = useNavigate()
+
   const closeMenu = () => setState?.((prev) => ({ ...prev, menuShow: false }))
+  const onClickLink = (to: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    closeMenu()
+    if (location.pathname === to) return
+    setTimeout(() => {
+      navigate({ pathname: to, search: location.search })
+    }, 950)
+  }
 
   return (
-    <div className={`relative w-full ${BLUR_HOVER_LINK}`}>
+    <div className={`relative w-full shrink-0 ${BLUR_HOVER_LINK}`}>
       <div className="mb-3 flex flex-wrap gap-x-6 gap-y-1 font-poppins text-sm text-primary md:text-base">
-        <Link to="/layanan" onClick={closeMenu} className="underline-offset-4 hover:underline">
+        <Link to="/layanan" onClick={onClickLink('/layanan')} className="underline-offset-4 hover:underline">
           Layanan
         </Link>
-        <Link to="/artikel" onClick={closeMenu} className="underline-offset-4 hover:underline">
+        <Link to="/artikel" onClick={onClickLink('/artikel')} className="underline-offset-4 hover:underline">
           Artikel &amp; Studi Kasus
         </Link>
       </div>

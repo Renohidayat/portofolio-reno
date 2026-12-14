@@ -16,21 +16,23 @@ const withTransition = (Component: React.ComponentType<PageProps>) => {
         <Component {...props} />
         <motion.div
           className="slide-out pointer-events-none z-[90] flex items-center justify-center bg-white"
-          initial={{ top: '0%' }}
-          animate={{ top: '-150%' }}
-          exit={{ top: '-100%' }}
-          transition={{ duration: 1, ease: easeDefault }}
+          style={{ willChange: 'transform' }}
+          initial={{ y: '0%' }}
+          animate={{ y: '-100%' }}
+          exit={{ y: '-100%' }}
+          transition={{ duration: 0.85, ease: easeDefault }}
         >
           <p aria-hidden="true" className="m-0 font-display text-3xl text-primary md:text-6xl">
             M. Reno Hidayat
           </p>
         </motion.div>
         <motion.div
-          className="slide-in pointer-events-none z-[89] flex items-center justify-center bg-white"
-          initial={{ top: '100%' }}
-          animate={{ top: '150%' }}
-          exit={{ top: '0%' }}
-          transition={{ duration: 1, ease: easeDefault }}
+          className="slide-in pointer-events-none z-[90] flex items-center justify-center bg-white"
+          style={{ willChange: 'transform' }}
+          initial={{ y: '100%' }}
+          animate={{ y: '100%' }}
+          exit={{ y: '0%' }}
+          transition={{ duration: 0.85, ease: easeDefault }}
         >
           <p aria-hidden="true" className="m-0 font-display text-3xl text-primary md:text-6xl">
             M. Reno Hidayat
