@@ -292,6 +292,19 @@ def build_pdf(filename: str) -> None:
     # 3. Experience
     add_section_header("EXPERIENCE")
     add_entry(
+        "PT SUPERMEDIA DIGITAL UTAMA",
+        "Sumedang, Indonesia (Remote)",
+        "Search Engine Optimization Specialist (Contract)",
+        "Oct 2026 - Present",
+        [
+            "Manage and grow multiple websites and supporting content ecosystems in parallel against daily publishing "
+            "targets with structured reporting.",
+            "Execute off-page SEO (quality backlinks, SEO articles, distribution across blogs, Medium, Quora, Reddit, "
+            "and social media), basic technical SEO, Google Search Console tracking, and Google AdSense readiness.",
+        ],
+        right_width=125,
+    )
+    add_entry(
         "Independent Full-Stack Web Developer (Freelance)",
         "Sumedang, Indonesia",
         "External Client Project: Official Portal &amp; CMS for FEB UNSAP (feb.unsap.ac.id)",

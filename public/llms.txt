@@ -43,6 +43,11 @@ M. Reno Hidayat is a Full Stack Engineer based in Indonesia, specializing in web
 - NLP Sentiment Analysis
 - DeepSeek AI integration
 
+## Experience
+
+### PT SUPERMEDIA DIGITAL UTAMA — Search Engine Optimization Specialist (Oct 2026 - Present)
+Contract · Remote (Sumedang, West Java, Indonesia). Managing and developing multiple websites and supporting content ecosystems in parallel. Handles off-page SEO (quality backlink building, SEO article publishing, and content distribution across blogs, Medium, Quora, Reddit, and social media), basic technical SEO optimization, Google Search Console performance tracking, and Google AdSense monetization preparation with daily publishing targets and structured reporting.
+
 ## Selected Projects
 
 ### 1. SIPENA — Sistem Informasi Ujian & Absensi (2026)

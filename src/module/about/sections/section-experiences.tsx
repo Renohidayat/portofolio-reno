@@ -15,18 +15,23 @@ import {
   SiFirebase,
   SiFlutter,
   SiGoogle,
+  SiGoogleadsense,
+  SiGooglesearchconsole,
   SiHtml5,
   SiIbm,
   SiJavascript,
   SiLaravel,
   SiLinkedin,
+  SiMedium,
   SiMicrosoft,
   SiMysql,
   SiNodedotjs,
   SiOpenai,
   SiPhp,
   SiPython,
+  SiQuora,
   SiReact,
+  SiReddit,
   SiResearchgate,
   SiScikitlearn,
   SiTailwindcss,
@@ -47,6 +52,7 @@ import CgmiHoverPreview from 'components/common/cgmi-hover-preview'
 import AseanHoverPreview from 'components/common/asean-hover-preview'
 import DicodingHoverPreview from 'components/common/dicoding-hover-preview'
 import IbmHoverPreview from 'components/common/ibm-hover-preview'
+import SupermediaHoverPreview from 'components/common/supermedia-hover-preview'
 import CertificateModal from 'components/common/certificate-modal'
 import LiterasiDigitalCert from 'assets/images/literasi-digital-cert.jpg'
 import SipenaLogo from 'assets/images/sipena-logo.png'
@@ -75,6 +81,29 @@ export default function SectionExperiences() {
     setIsCertModalOpen(true)
   }
   const experiences: ExperienceRowProps[] = [
+    {
+      text1: 'PT SUPERMEDIA DIGITAL UTAMA',
+      text2: lang === 'id' ? 'Okt 2026 - Saat ini' : 'Oct 2026 - Present',
+      text3:
+        lang === 'id'
+          ? 'Search Engine Optimization Specialist (Kontrak · Jarak jauh · Sumedang)'
+          : 'Search Engine Optimization Specialist (Contract · Remote · Sumedang)',
+      description:
+        lang === 'id'
+          ? 'Mengelola dan mengembangkan beberapa website beserta ekosistem konten pendukungnya secara paralel. Menjalankan strategi off-page SEO (backlink berkualitas, publikasi artikel SEO, distribusi konten melalui blog, Medium, Quora, Reddit, dan media sosial), melakukan optimasi teknis dasar, memantau performa melalui Google Search Console, serta menyiapkan website menuju monetisasi Google AdSense dengan target publikasi harian dan pelaporan terstruktur.'
+          : 'Managing and growing multiple websites and their supporting content ecosystems in parallel. Executing off-page SEO (quality backlink building, SEO article publishing, and content distribution across blogs, Medium, Quora, Reddit, and social media), performing basic technical SEO optimization, tracking performance in Google Search Console, and preparing sites for Google AdSense monetization with daily publishing targets and structured reporting.',
+      color: '#0B2D4D',
+      hoverElement: <SupermediaHoverPreview />,
+      fullViewTitle: 'PT SUPERMEDIA DIGITAL UTAMA · Search Engine Optimization Specialist',
+      techStack: [
+        { name: 'SEO', icon: SiGoogle },
+        { name: 'Search Console', icon: SiGooglesearchconsole },
+        { name: 'Google AdSense', icon: SiGoogleadsense },
+        { name: 'Medium', icon: SiMedium },
+        { name: 'Quora', icon: SiQuora },
+        { name: 'Reddit', icon: SiReddit }
+      ]
+    },
     {
       text1: 'Independent Developer',
       text2: 'Nov 2025 - May 2026',

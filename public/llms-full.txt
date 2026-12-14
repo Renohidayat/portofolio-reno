@@ -53,6 +53,24 @@ M. Reno Hidayat is a Full Stack Engineer who designs, builds, and ships software
 
 ---
 
+## Work Experience
+
+### PT SUPERMEDIA DIGITAL UTAMA — Search Engine Optimization Specialist
+
+**Period:** Oct 2026 - Present
+**Employment Type:** Contract
+**Location:** Sumedang, West Java, Indonesia (Remote)
+
+**Responsibilities:**
+- Manage and develop multiple websites and their supporting content ecosystems in parallel.
+- Execute off-page SEO strategies: quality backlink building, SEO article publishing, and content distribution through blogs, Medium, Quora, Reddit, and social media.
+- Increase organic visibility and traffic through natural, relevant content.
+- Perform basic technical SEO optimization and monitor website performance via Google Search Console.
+- Prepare websites for Google AdSense monetization.
+- Work against daily publishing targets and produce structured performance reports.
+
+---
+
 ## Detailed Project Documentation
 
 ### Project 1: SIPENA — Sistem Informasi Ujian & Absensi FEB UNSAP

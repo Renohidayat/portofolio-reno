@@ -3,9 +3,11 @@ import { easeDefault } from 'lib/utils'
 import React from 'react'
 import { AiOutlineLink } from 'react-icons/ai'
 import { Link } from 'react-router-dom'
+import SupermediaLogo from 'assets/images/supermedia-logo.png'
 
 type TimelineItem = {
   monogram: string
+  logo?: string
   color: string
   title: string
   role: string
@@ -14,6 +16,14 @@ type TimelineItem = {
 }
 
 const items: TimelineItem[] = [
+  {
+    monogram: 'SD',
+    logo: SupermediaLogo,
+    color: '#0B2D4D',
+    title: 'PT SUPERMEDIA DIGITAL UTAMA',
+    role: 'Search Engine Optimization Specialist (Contract · Remote · Sumedang)',
+    range: 'Oct 2026 - Present'
+  },
   {
     monogram: 'ID',
     color: '#0091F8',
@@ -97,10 +107,14 @@ export default function TimelineExperience() {
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.8 }}
             transition={{ duration: 0.4, ease: easeDefault as any, delay: i * 0.15 }}
-            style={{ backgroundColor: item.color }}
-            className="absolute -left-16 top-0 flex h-8 w-8 items-center justify-center rounded-full font-poppins text-xs font-bold text-white"
+            style={{ backgroundColor: item.logo ? '#FFFFFF' : item.color }}
+            className="absolute -left-16 top-0 flex h-8 w-8 items-center justify-center overflow-hidden rounded-full font-poppins text-xs font-bold text-white"
           >
-            {item.monogram}
+            {item.logo ? (
+              <img src={item.logo} alt={`Logo ${item.title}`} className="h-6 w-6 object-contain" />
+            ) : (
+              item.monogram
+            )}
           </motion.div>
           <div className="flex flex-wrap items-baseline gap-3">
             <p className="font-poppins text-xl text-white lg:text-3xl">

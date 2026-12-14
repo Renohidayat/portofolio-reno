@@ -64,6 +64,7 @@ sentimen-ijazah-mockup.jpg
 sipena-logo.png
 sipena-mockup.jpg
 start-stop-engine.png
+supermedia-logo.png
 vibe-coding-cert.png
 watch.jpg
 yes-good.gif
