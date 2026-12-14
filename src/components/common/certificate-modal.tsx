@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiX,
@@ -120,9 +121,9 @@ export default function CertificateModal({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, onClose, filteredCerts.length])
 
-  if (!isOpen) return null
+  if (!isOpen || typeof document === 'undefined') return null
 
-  return (
+  return createPortal(
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }}
@@ -130,7 +131,7 @@ export default function CertificateModal({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
         data-lenis-prevent="true"
-        className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/92 p-2 sm:p-4 md:p-6 backdrop-blur-md overscroll-contain"
+        className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/85 p-4 sm:p-6 backdrop-blur-md overscroll-contain"
         onClick={onClose}
         onWheel={(e) => e.stopPropagation()}
       >
@@ -140,7 +141,7 @@ export default function CertificateModal({
           exit={{ scale: 0.94, opacity: 0, y: 15 }}
           transition={{ duration: 0.25, ease: easeDefault }}
           data-lenis-prevent="true"
-          className="relative flex w-full max-w-5xl max-h-[95vh] flex-col rounded-2xl bg-[#141418] p-3 sm:p-5 md:p-6 shadow-2xl border border-white/10 text-left my-auto overflow-hidden overscroll-contain"
+          className="relative my-auto flex w-full max-w-[92vw] max-h-[84vh] sm:max-w-5xl sm:max-h-[92vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141418] p-3 text-left shadow-2xl overscroll-contain sm:p-5 md:p-6"
           onClick={(e) => e.stopPropagation()}
           onWheel={(e) => e.stopPropagation()}
         >
@@ -420,7 +421,8 @@ export default function CertificateModal({
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }
 

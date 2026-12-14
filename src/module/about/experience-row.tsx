@@ -5,6 +5,7 @@ import { StateContext } from 'context/state'
 import { AnimatePresence, motion } from 'framer-motion'
 import { easeDefault } from 'lib/utils'
 import React, { useState, useEffect, useMemo, useContext } from 'react'
+import { createPortal } from 'react-dom'
 import { FiX, FiChevronLeft, FiChevronRight, FiMaximize2, FiArrowUpRight } from 'react-icons/fi'
 import { useLenis } from '@studio-freight/react-lenis'
 
@@ -262,28 +263,30 @@ const ExperienceRow = ({
         </motion.button>
 
         {/* Full View Lightbox Modal */}
-        <AnimatePresence>
-          {isModalOpen && (currentModalImg || hoverElement) && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              data-lenis-prevent="true"
-              className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-md overscroll-contain"
-              onClick={() => setIsModalOpen(false)}
-              onWheel={(e) => e.stopPropagation()}
-            >
-              <motion.div
-                initial={{ scale: 0.95, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.95, opacity: 0 }}
-                transition={{ duration: 0.25, ease: easeDefault }}
-                data-lenis-prevent="true"
-                className="relative flex max-h-[92vh] max-w-[94vw] sm:max-w-3xl flex-col items-center rounded-2xl bg-[#141418] p-3 sm:p-5 shadow-2xl border border-white/10 overscroll-contain"
-                onClick={(e) => e.stopPropagation()}
-                onWheel={(e) => e.stopPropagation()}
-              >
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {isModalOpen && (currentModalImg || hoverElement) && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  data-lenis-prevent="true"
+                  className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-md overscroll-contain"
+                  onClick={() => setIsModalOpen(false)}
+                  onWheel={(e) => e.stopPropagation()}
+                >
+                  <motion.div
+                    initial={{ scale: 0.95, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.95, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: easeDefault }}
+                    data-lenis-prevent="true"
+                    className="relative flex w-full max-w-[90vw] max-h-[80vh] sm:max-w-3xl sm:max-h-[88vh] flex-col items-center overflow-hidden rounded-2xl border border-white/10 bg-[#141418] p-3 sm:p-5 shadow-2xl overscroll-contain"
+                    onClick={(e) => e.stopPropagation()}
+                    onWheel={(e) => e.stopPropagation()}
+                  >
                 {/* Header */}
                 <div className="flex w-full items-center justify-between gap-4 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2 min-w-0">
@@ -321,15 +324,15 @@ const ExperienceRow = ({
                 )}
 
                 {/* Main Image View */}
-                <div className="relative mt-3 flex w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3 min-h-[180px]">
+                <div className="relative mt-2.5 flex w-full min-h-[160px] flex-1 items-center justify-center overflow-hidden rounded-xl bg-white p-2 sm:mt-3 sm:p-3">
                   {currentModalImg ? (
                     <img
                       src={currentModalImg}
                       alt={typeof text1 === 'string' ? text1 : 'Pratinjau'}
-                      className="max-h-[60vh] sm:max-h-[70vh] max-w-[88vw] object-contain rounded-lg"
+                      className="max-h-[46vh] max-w-full rounded-lg object-contain sm:max-h-[65vh]"
                     />
                   ) : hoverElement ? (
-                    <div className="flex max-h-[60vh] sm:max-h-[70vh] max-w-[88vw] items-center justify-center overflow-hidden rounded-xl p-2">
+                    <div className="flex max-h-[46vh] max-w-full items-center justify-center overflow-hidden rounded-xl p-1 sm:max-h-[65vh] sm:p-2">
                       {hoverElement}
                     </div>
                   ) : null}
@@ -385,7 +388,9 @@ const ExperienceRow = ({
               </motion.div>
             </motion.div>
           )}
-        </AnimatePresence>
+            </AnimatePresence>,
+            document.body
+          )}
       </>
     ),
     [
