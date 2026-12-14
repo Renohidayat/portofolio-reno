@@ -380,6 +380,7 @@ for (const art of data.articles) {
       jsonLd,
       rootInnerHtml: wrapStaticShell(`
         <h1>${escapeHtml(art.h1)}</h1>
+        <p style="display:flex;align-items:center;gap:10px;font-size:14px;"><img src="${escapeHtml(siteUrl + data.author.avatar)}" alt="${escapeHtml(data.author.fullName)}" style="width:36px;height:36px;border-radius:9999px;object-fit:cover;object-position:top;" /><span>Ditulis oleh <strong>${escapeHtml(data.author.fullName)}</strong></span></p>
         <p>${escapeHtml(art.intro)}</p>
         ${imageHtml}
         ${sectionsHtml}

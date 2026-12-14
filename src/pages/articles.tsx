@@ -3,31 +3,34 @@ import { Link, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi'
 import withTransition, { PageProps } from 'components/common/with-transition'
 import useMenuChange from 'hooks/use-menu-change'
-import Footer from 'module/footer'
-import { routes } from 'lib/utils'
 import { articles, getArticleBySlug, getServiceBySlug, seoAuthor } from 'data/seo-pages'
 
-function SubNavStrip() {
+function EditorialFooter() {
   return (
-    <nav aria-label="Navigasi cepat" className="border-t border-white/10 bg-primary py-8 font-poppins text-sm text-secondary/80">
-      <div className="CONTAINER flex flex-wrap gap-x-6 gap-y-2">
-        <Link to="/" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-          Beranda
-        </Link>
-        <Link to="/about" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-          Tentang
-        </Link>
-        <Link to="/summary" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-          Ringkasan
-        </Link>
-        <Link to="/layanan" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-          Layanan
-        </Link>
-        <Link to="/artikel" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
-          Artikel
-        </Link>
+    <footer className="border-t border-white/10 bg-primary py-10 font-poppins text-sm text-secondary/80">
+      <div className="CONTAINER flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+            Beranda
+          </Link>
+          <Link to="/about" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+            Tentang
+          </Link>
+          <Link to="/summary" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+            Ringkasan
+          </Link>
+          <Link to="/layanan" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+            Layanan
+          </Link>
+          <Link to="/artikel" className="transition-colors hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-300">
+            Artikel
+          </Link>
+        </div>
+        <p className="m-0 text-xs text-secondary/60">
+          &copy; {new Date().getFullYear()} {seoAuthor.name}
+        </p>
       </div>
-    </nav>
+    </footer>
   )
 }
 
@@ -56,6 +59,17 @@ export function ArticlesHub({ asPreview }: PageProps) {
             Catatan implementasi langsung dari proyek yang pernah saya kerjakan: arsitektur database,
             aplikasi mobile real-time, pipeline NLP Bahasa Indonesia, SEO teknis, dan otomasi WhatsApp.
           </p>
+          <div className="mt-6 flex items-center gap-3 text-sm text-secondary/80">
+            <img
+              src={seoAuthor.avatar}
+              alt={seoAuthor.fullName}
+              className="h-10 w-10 shrink-0 rounded-full object-cover object-top"
+            />
+            <div>
+              <p className="m-0 font-semibold text-white">{seoAuthor.fullName}</p>
+              <p className="m-0 text-xs text-secondary/65">Full Stack Engineer &amp; SEO Specialist</p>
+            </div>
+          </div>
         </header>
 
         <section aria-label="Daftar artikel" className="divide-y divide-white/10">
@@ -88,8 +102,7 @@ export function ArticlesHub({ asPreview }: PageProps) {
           ))}
         </section>
       </div>
-      <SubNavStrip />
-      <Footer linkTitle="LAYANAN" linkTo={routes.services} title="Butuh bantuan?" />
+      <EditorialFooter />
     </main>
   )
 }
@@ -118,8 +131,7 @@ export function ArticleDetail({ asPreview }: PageProps) {
             Kembali ke Artikel
           </Link>
         </div>
-        <SubNavStrip />
-        <Footer linkTitle="ARTIKEL" linkTo={routes.articles} title="Kembali ke?" />
+        <EditorialFooter />
       </main>
     )
   }
@@ -155,17 +167,24 @@ export function ArticleDetail({ asPreview }: PageProps) {
           <h1 className="m-0 mt-4 font-display text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
             {article.h1}
           </h1>
-          <p className="mt-4 text-sm text-secondary/75">
-            Ditulis oleh <strong className="text-white">{seoAuthor.fullName}</strong> · Proyek:{' '}
-            <a
-              href={article.projectUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-yellow-300 underline underline-offset-4 hover:opacity-85"
-            >
-              {article.projectName}
-            </a>
-          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-secondary/75">
+            <img
+              src={seoAuthor.avatar}
+              alt={seoAuthor.fullName}
+              className="h-9 w-9 shrink-0 rounded-full object-cover object-top"
+            />
+            <p className="m-0">
+              Ditulis oleh <strong className="text-white">{seoAuthor.fullName}</strong> · Proyek:{' '}
+              <a
+                href={article.projectUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-yellow-300 underline underline-offset-4 hover:opacity-85"
+              >
+                {article.projectName}
+              </a>
+            </p>
+          </div>
         </header>
 
         <p className="mt-8 text-base leading-relaxed text-secondary/90 sm:text-lg">
@@ -220,7 +239,7 @@ export function ArticleDetail({ asPreview }: PageProps) {
             src={seoAuthor.avatar}
             alt={seoAuthor.fullName}
             loading="lazy"
-            className="h-16 w-16 shrink-0 rounded-full object-cover"
+            className="h-16 w-16 shrink-0 rounded-full object-cover object-top"
           />
           <div className="text-sm">
             <p className="m-0 font-semibold text-white">{seoAuthor.fullName}</p>
@@ -284,12 +303,7 @@ export function ArticleDetail({ asPreview }: PageProps) {
           </ul>
         </nav>
       </article>
-      <SubNavStrip />
-      <Footer
-        linkTitle={relatedService ? 'LAYANAN' : 'ARTIKEL'}
-        linkTo={relatedService ? relatedService.path : routes.articles}
-        title={relatedService ? 'Mau bangun serupa?' : 'Lihat artikel lain?'}
-      />
+      <EditorialFooter />
     </main>
   )
 }
